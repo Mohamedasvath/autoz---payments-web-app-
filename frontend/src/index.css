@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans",
+      "Inter", system-ui, sans-serif;
+    font-optical-sizing: auto;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#F5F7FB] text-[#111827] dark:bg-[#0B0E17] dark:text-neutral-100 transition-colors duration-200;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Signature iOS 16 Soft Sky-Blue & Lavender Cloud Wash (matching reference) */
+.ios-sky-wash {
+  background-color: #f5f7fb;
+  background-image: radial-gradient(circle at 18% 6%, rgba(0, 122, 255, 0.28), transparent 48%),
+    radial-gradient(circle at 82% 8%, rgba(124, 116, 230, 0.22), transparent 46%),
+    linear-gradient(180deg, #cbe4ff 0%, #e7f1ff 36%, #f5f7fb 74%);
+}
+
+.dark .ios-sky-wash {
+  background-color: #0b0e17;
+  background-image: radial-gradient(circle at 18% 6%, rgba(0, 122, 255, 0.22), transparent 48%),
+    radial-gradient(circle at 82% 8%, rgba(124, 116, 230, 0.16), transparent 46%),
+    linear-gradient(180deg, #0d1c3d 0%, #0f162b 42%, #0b0e17 85%);
+}
+
+/* Continuous Top Airy Sky Cloud Wash for Authenticated Screens */
+.ios-page-mist {
+  background-color: #f5f7fb;
+  background-image: radial-gradient(circle at 18% 0px, rgba(0, 122, 255, 0.22), transparent 360px),
+    radial-gradient(circle at 82% 0px, rgba(124, 116, 230, 0.16), transparent 360px),
+    linear-gradient(180deg, #d7ebff 0px, #eaf3ff 140px, #f5f7fb 280px);
+}
+
+.dark .ios-page-mist {
+  background-color: #0b0e17;
+  background-image: radial-gradient(circle at 18% 0px, rgba(0, 122, 255, 0.16), transparent 320px),
+    radial-gradient(circle at 82% 0px, rgba(124, 116, 230, 0.12), transparent 320px),
+    linear-gradient(180deg, #0e1c3a 0px, #0b0e17 260px);
+}
+
+/* Monthly Earnings Deep Navy -> iOS Blue -> Soft Lavender Card Gradient */
+.ios-wallet-gradient {
+  background: radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.35), transparent 46%),
+    linear-gradient(135deg, #007aff 0%, #1665e8 52%, #0f1d42 100%);
+}
+
+/* Elevated iOS 16 Cards, Inputs, and Pills */
+.ios-card {
+  @apply rounded-[24px] bg-white/95 dark:bg-[#141926]/95 backdrop-blur-xl border border-slate-200/75 dark:border-white/[0.08] shadow-[0_6px_24px_rgba(15,23,42,0.04)];
+}
+
+.ios-input {
+  @apply w-full h-12 rounded-2xl bg-[#EEF2F9] dark:bg-[#1C2233] border border-transparent focus:border-[#007AFF]/40 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30 transition;
+}
+
+.ios-btn-primary {
+  @apply w-full h-[50px] rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-[15px] tracking-tight flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(0,122,255,0.28)] active:scale-[0.985] transition disabled:opacity-60;
+}
+
+.ios-btn-secondary {
+  @apply w-full h-[50px] rounded-full bg-[#EEF2F9] hover:bg-[#E2E8F4] dark:bg-[#1C2233] dark:hover:bg-[#242C42] text-neutral-900 dark:text-white font-semibold text-[15px] tracking-tight flex items-center justify-center gap-2 active:scale-[0.985] transition disabled:opacity-60;
+}
+
+/* Subtle iOS Shimmer for Skeletons */
+@keyframes iosShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ios-shimmer {
+  background: linear-gradient(90deg, rgba(226, 232, 240, 0.55) 25%, rgba(241, 245, 249, 0.9) 50%, rgba(226, 232, 240, 0.55) 75%);
+  background-size: 200% 100%;
+  animation: iosShimmer 1.4s infinite linear;
+}
+
+.dark .ios-shimmer {
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.6) 25%, rgba(51, 65, 85, 0.75) 50%, rgba(30, 41, 59, 0.6) 75%);
+  background-size: 200% 100%;
+}
+
+/* Subtle clean scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}

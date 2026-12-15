@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 280" fill="none">
+  <defs>
+    <linearGradient id="wmIconGrad" x1="16" y1="16" x2="244" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1648D8" />
+      <stop offset="52%" stop-color="#2878F0" />
+      <stop offset="100%" stop-color="#63B5FF" />
+    </linearGradient>
+    <radialGradient id="wmGlassSheen" cx="30%" cy="20%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wmZGrad" x1="940" y1="60" x2="1180" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1648D8" />
+      <stop offset="55%" stop-color="#2878F0" />
+      <stop offset="100%" stop-color="#63B5FF" />
+    </linearGradient>
+  </defs>
+
+  <rect x="12" y="16" width="248" height="248" rx="58" fill="url(#wmIconGrad)" />
+  <rect x="12" y="16" width="248" height="248" rx="58" fill="url(#wmGlassSheen)" />
+  <rect x="13.5" y="17.5" width="245" height="245" rx="56.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" />
+
+  <g transform="translate(22 20) scale(0.45)">
+    <circle cx="298" cy="355" r="24" fill="#FFFFFF" fill-opacity="0.45" />
+    <circle cx="298" cy="355" r="9" fill="#1648D8" fill-opacity="0.88" />
+    <path
+      fill="#FFFFFF"
+      d="M158 144 C228 122 316 125 376 152 C395 161 404 178 408 200 L418 284 C421 308 414 326 396 334 L394 334 C384 310 352 310 342 334 L198 334 C186 306 138 298 110 322 C96 312 94 282 104 252 L134 172 C140 156 148 147 158 144 Z"
+    />
+    <path
+      fill="#1E62E4"
+      fill-opacity="0.90"
+      d="M162 172 L214 172 C219 172 222 176 222 181 L222 236 C222 241 218 244 213 244 L126 244 C121 244 118 239 120 234 L144 182 C148 175 154 172 162 172 Z"
+    />
+    <path
+      fill="#226AEB"
+      fill-opacity="0.90"
+      d="M246 172 L322 172 C330 172 336 178 336 186 L336 254 C336 292 314 322 276 326 L246 326 C241 326 238 322 238 317 L238 180 C238 175 242 172 246 172 Z"
+    />
+    <rect x="354" y="180" width="38" height="48" rx="12" fill="#2A7BF0" fill-opacity="0.90" />
+    <circle cx="114" cy="276" r="15" fill="#1648D8" />
+    <circle cx="114" cy="276" r="8" fill="#FFFFFF" />
+    <path d="M100 330 C118 302 180 302 198 332" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" />
+    <circle cx="150" cy="362" r="36" fill="#FFFFFF" />
+    <circle cx="150" cy="362" r="15" fill="#1648D8" />
+    <circle cx="372" cy="362" r="36" fill="#FFFFFF" />
+    <circle cx="372" cy="362" r="15" fill="#1648D8" />
+  </g>
+
+  <text
+    x="306"
+    y="196"
+    font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Arial, sans-serif"
+    font-size="162"
+    font-weight="800"
+    letter-spacing="10"
+    fill="#0D162E"
+  >
+    AUTO<tspan fill="url(#wmZGrad)">Z</tspan>
+  </text>
+</svg>

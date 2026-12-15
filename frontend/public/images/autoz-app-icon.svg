@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="iosBgGrad" x1="40" y1="24" x2="472" y2="492" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1648D8" />
+      <stop offset="52%" stop-color="#2878F0" />
+      <stop offset="100%" stop-color="#63B5FF" />
+    </linearGradient>
+    <radialGradient id="iosGlassSheen" cx="30%" cy="20%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="autoWhiteBody" x1="120" y1="140" x2="390" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#ECF4FF" />
+    </linearGradient>
+  </defs>
+
+  <!-- Apple iOS Squircle App Icon Base -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#iosBgGrad)" />
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#iosGlassSheen)" />
+  <rect
+    x="18.5"
+    y="18.5"
+    width="475"
+    height="475"
+    rx="109.5"
+    stroke="#FFFFFF"
+    stroke-opacity="0.28"
+    stroke-width="3"
+  />
+
+  <!-- Centered Indian Three-Wheeled Auto Rickshaw Mark -->
+  <g transform="translate(18 14) scale(0.93)">
+    <!-- Far-side 3rd Rear Wheel -->
+    <circle cx="298" cy="355" r="24" fill="#FFFFFF" fill-opacity="0.45" />
+    <circle cx="298" cy="355" r="9" fill="#1648D8" fill-opacity="0.88" />
+
+    <!-- Main Auto Rickshaw Body & Soft-Top Canopy -->
+    <path
+      fill="url(#autoWhiteBody)"
+      d="M158 144 C228 122 316 125 376 152 C395 161 404 178 408 200 L418 284 C421 308 414 326 396 334 L394 334 C384 310 352 310 342 334 L198 334 C186 306 138 298 110 322 C96 312 94 282 104 252 L134 172 C140 156 148 147 158 144 Z"
+    />
+
+    <!-- Front Windshield Cutout + Handlebar -->
+    <path
+      fill="#1E62E4"
+      fill-opacity="0.90"
+      d="M162 172 L214 172 C219 172 222 176 222 181 L222 236 C222 241 218 244 213 244 L126 244 C121 244 118 239 120 234 L144 182 C148 175 154 172 162 172 Z"
+    />
+    <path
+      d="M144 232 Q168 221 192 232"
+      stroke="#FFFFFF"
+      stroke-width="6.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Open Passenger Cabin Doorway (smooth curved step cutout) -->
+    <path
+      fill="#226AEB"
+      fill-opacity="0.90"
+      d="M246 172 L322 172 C330 172 336 178 336 186 L336 254 C336 292 314 322 276 326 L246 326 C241 326 238 322 238 317 L238 180 C238 175 242 172 246 172 Z"
+    />
+
+    <!-- Rear Canvas Side Window -->
+    <rect x="354" y="180" width="38" height="48" rx="12" fill="#2A7BF0" fill-opacity="0.90" />
+
+    <!-- Front Apron Trim -->
+    <path
+      d="M118 256 L222 256"
+      stroke="#2878F0"
+      stroke-opacity="0.45"
+      stroke-width="5.5"
+      stroke-linecap="round"
+    />
+
+    <!-- Cyclops Headlight -->
+    <circle cx="114" cy="276" r="15" fill="#1648D8" />
+    <circle cx="114" cy="276" r="8" fill="#FFFFFF" />
+
+    <!-- Curved Front Mudguard Fender -->
+    <path
+      d="M100 330 C118 302 180 302 198 332"
+      stroke="#FFFFFF"
+      stroke-width="14"
+      stroke-linecap="round"
+    />
+
+    <!-- Foreground Front Wheel -->
+    <circle cx="150" cy="362" r="36" fill="#FFFFFF" />
+    <circle cx="150" cy="362" r="15" fill="#1648D8" />
+    <circle cx="150" cy="362" r="6" fill="#FFFFFF" />
+
+    <!-- Foreground Rear Wheel -->
+    <circle cx="372" cy="362" r="36" fill="#FFFFFF" />
+    <circle cx="372" cy="362" r="15" fill="#1648D8" />
+    <circle cx="372" cy="362" r="6" fill="#FFFFFF" />
+
+    <!-- Ground Contact Line -->
+    <rect x="110" y="408" width="298" height="6.5" rx="3.25" fill="#FFFFFF" fill-opacity="0.34" />
+  </g>
+</svg>
