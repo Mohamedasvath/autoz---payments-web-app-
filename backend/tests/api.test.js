@@ -69,6 +69,28 @@ describe('AUTOZ Owner-Only Authentication, Financial Rules & Strict Isolation Su
     }
   });
 
+  it('returns API status at GET / and operational MongoDB health at GET /api/health', async () => {
+    const rootUrl = `http://127.0.0.1:${server.address().port}/`;
+    const rootRes = await fetch(rootUrl);
+    assert.equal(rootRes.status, 200);
+    const rootJson = await rootRes.json();
+    assert.equal(rootJson.success, true);
+    assert.equal(rootJson.message, 'AUTOZ API is running successfully 🚀');
+    assert.equal(rootJson.application, 'AUTOZ');
+    assert.equal(rootJson.status, 'Online');
+    assert.equal(rootJson.environment, 'test');
+    assert.ok(!Number.isNaN(Date.parse(rootJson.timestamp)));
+
+    const healthRes = await api('/health');
+    assert.equal(healthRes.status, 200);
+    assert.deepEqual(healthRes.data, {
+      success: true,
+      message: 'AUTOZ Backend is healthy',
+      database: 'Connected',
+      status: 'Operational',
+    });
+  });
+
   it('registers owners with bcrypt password hashing, optional email, and validation rules', async () => {
     // Password mismatch rejected
     const mismatchRes = await api('/auth/register', {
@@ -501,5 +523,17 @@ describe('AUTOZ Owner-Only Authentication, Financial Rules & Strict Isolation Su
         ?.includes('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     );
     assert.ok(excelRes.buffer.length > 500);
+  });
+
+  it('reports degraded health at GET /api/health when MongoDB is disconnected', async () => {
+    await mongoose.disconnect();
+    const degradedRes = await api('/health');
+    assert.equal(degradedRes.status, 503);
+    assert.deepEqual(degradedRes.data, {
+      success: false,
+      message: 'AUTOZ Backend database unavailable',
+      database: 'Disconnected',
+      status: 'Degraded',
+    });
   });
 });

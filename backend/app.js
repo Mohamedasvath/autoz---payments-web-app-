@@ -61,16 +61,50 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 }
 
+const MONGOOSE_STATE_LABELS = {
+  0: 'Disconnected',
+  1: 'Connected',
+  2: 'Connecting',
+  3: 'Disconnecting',
+};
+
+function getDatabaseHealth() {
+  const readyState = mongoose.connection.readyState;
+  return {
+    isConnected: readyState === 1,
+    database: MONGOOSE_STATE_LABELS[readyState] || 'Disconnected',
+  };
+}
+
+app.get('/', (_req, res, next) => {
+  try {
+    res.status(200).json({
+      success: true,
+      message: 'AUTOZ API is running successfully 🚀',
+      application: 'AUTOZ',
+      status: 'Online',
+      environment: process.env.NODE_ENV || 'development',
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.use('/api', apiLimiter);
 
-app.get('/api/health', (_req, res) => {
-  const dbReady = mongoose.connection.readyState === 1;
-  res.status(dbReady ? 200 : 503).json({
-    status: dbReady ? 'ok' : 'degraded',
-    service: 'autoz-api',
-    database: dbReady ? 'connected' : 'disconnected',
-    timestamp: new Date().toISOString(),
-  });
+app.get('/api/health', (_req, res, next) => {
+  try {
+    const { isConnected, database } = getDatabaseHealth();
+    res.status(isConnected ? 200 : 503).json({
+      success: isConnected,
+      message: isConnected ? 'AUTOZ Backend is healthy' : 'AUTOZ Backend database unavailable',
+      database,
+      status: isConnected ? 'Operational' : 'Degraded',
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.use('/api/auth', authRoutes);
