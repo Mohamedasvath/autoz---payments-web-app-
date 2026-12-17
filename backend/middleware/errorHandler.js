@@ -37,6 +37,8 @@ export function errorHandler(err, _req, res, _next) {
 
   res.status(statusCode).json({
     message,
-    ...(process.env.NODE_ENV === 'development' && statusCode >= 500 ? { stack: err.stack } : {}),
+    ...(process.env.NODE_ENV === 'development' && !process.env.RENDER && statusCode >= 500
+      ? { stack: err.stack }
+      : {}),
   });
 }

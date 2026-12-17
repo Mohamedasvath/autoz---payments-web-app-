@@ -1,10 +1,14 @@
 import axios from 'axios';
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
+const DEFAULT_API_URL = import.meta.env.PROD
+  ? 'https://autoz-payments-web-app.onrender.com/api'
+  : 'http://localhost:5000/api';
+
+const API_BASE_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, '');
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 20000,
+  timeout: 45000,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -50,7 +54,12 @@ api.interceptors.response.use(
   (error) => {
     const status = error.response?.status;
     const url = error.config?.url || '';
-    if (status === 401 && !url.includes('/auth/login') && onUnauthorizedCallback) {
+    if (
+      status === 401 &&
+      !url.includes('/auth/login') &&
+      !url.includes('/auth/register') &&
+      onUnauthorizedCallback
+    ) {
       onUnauthorizedCallback();
     }
     return Promise.reject(error);

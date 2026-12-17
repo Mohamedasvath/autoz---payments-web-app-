@@ -16,40 +16,67 @@ const app = express();
 
 app.set('trust proxy', 1);
 
+const PRODUCTION_FRONTEND_ORIGINS = [
+  'https://autoz-payments-web-app.vercel.app',
+];
+
+function buildAllowedOrigins() {
+  const envOrigins = [
+    process.env.FRONTEND_URL,
+    process.env.CLIENT_URL,
+    process.env.ALLOWED_ORIGINS,
+  ]
+    .filter(Boolean)
+    .join(',')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/$/, ''))
+    .filter((origin) => origin && origin !== '*');
+
+  const isLocalDev = process.env.NODE_ENV !== 'production' && !process.env.RENDER;
+  const defaults = isLocalDev
+    ? [...PRODUCTION_FRONTEND_ORIGINS, 'http://localhost:5173']
+    : PRODUCTION_FRONTEND_ORIGINS;
+
+  return new Set([...defaults, ...envOrigins]);
+}
+
+const allowedOrigins = buildAllowedOrigins();
+
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow non-browser requests (curl, server-to-server, Render health checks)
+    if (!origin) return callback(null, true);
+
+    const normalized = origin.trim().replace(/\/$/, '');
+    if (allowedOrigins.has(normalized)) {
+      return callback(null, true);
+    }
+
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      !process.env.RENDER &&
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(normalized)
+    ) {
+      return callback(null, true);
+    }
+
+    // Disallow cleanly without throwing an unhandled 500 error
+    return callback(null, false);
+  },
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  exposedHeaders: ['Content-Disposition'],
+  optionsSuccessStatus: 204,
+};
+
+// Execute CORS & preflight handling before security, rate-limit, and route middleware
+app.use(cors(corsOptions));
+app.options('/{*path}', cors(corsOptions));
+
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
-  })
-);
-
-const rawOrigins = [process.env.FRONTEND_URL, process.env.CLIENT_URL]
-  .filter(Boolean)
-  .join(',');
-
-const allowedOrigins = (rawOrigins || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim().replace(/\/$/, ''))
-  .filter(Boolean);
-
-app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin) return callback(null, true);
-      const normalized = origin.replace(/\/$/, '');
-      if (allowedOrigins.includes(normalized) || allowedOrigins.includes('*')) {
-        return callback(null, true);
-      }
-      if (
-        process.env.NODE_ENV !== 'production' &&
-        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(normalized)
-      ) {
-        return callback(null, true);
-      }
-      return callback(new Error('CORS policy: origin not allowed'), false);
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
 
@@ -58,7 +85,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: false }));
 
 if (process.env.NODE_ENV !== 'test') {
-  app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
+  app.use(morgan(process.env.NODE_ENV === 'production' || process.env.RENDER ? 'combined' : 'dev'));
 }
 
 const MONGOOSE_STATE_LABELS = {

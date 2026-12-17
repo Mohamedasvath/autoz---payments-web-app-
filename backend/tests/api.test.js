@@ -91,6 +91,38 @@ describe('AUTOZ Owner-Only Authentication, Financial Rules & Strict Isolation Su
     });
   });
 
+  it('allows Vercel production origin on CORS preflight and rejects untrusted origins without 500', async () => {
+    const allowedOrigin = 'https://autoz-payments-web-app.vercel.app';
+    const preflightRes = await fetch(`${baseUrl}/auth/login`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: allowedOrigin,
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'Content-Type, Authorization',
+      },
+    });
+    assert.equal(preflightRes.status, 204);
+    assert.equal(preflightRes.headers.get('access-control-allow-origin'), allowedOrigin);
+    assert.equal(preflightRes.headers.get('access-control-allow-credentials'), 'true');
+    const allowMethods = preflightRes.headers.get('access-control-allow-methods') || '';
+    for (const m of ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']) {
+      assert.ok(allowMethods.includes(m), `Expected ${m} in Access-Control-Allow-Methods`);
+    }
+    const allowHeaders = (preflightRes.headers.get('access-control-allow-headers') || '').toLowerCase();
+    assert.ok(allowHeaders.includes('authorization'));
+    assert.ok(allowHeaders.includes('content-type'));
+
+    const disallowedRes = await fetch(`${baseUrl}/auth/login`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://untrusted-origin.example.com',
+        'Access-Control-Request-Method': 'POST',
+      },
+    });
+    assert.notEqual(disallowedRes.status, 500);
+    assert.equal(disallowedRes.headers.get('access-control-allow-origin'), null);
+  });
+
   it('registers owners with bcrypt password hashing, optional email, and validation rules', async () => {
     // Password mismatch rejected
     const mismatchRes = await api('/auth/register', {

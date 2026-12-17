@@ -16,23 +16,32 @@ function parseCookies(cookieHeader = '') {
   return map;
 }
 
+function isCrossOriginHttps(res) {
+  if (process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER)) {
+    return true;
+  }
+  const req = res?.req;
+  if (!req) return false;
+  return Boolean(req.secure || req.headers?.['x-forwarded-proto'] === 'https');
+}
+
 export function setAuthCookie(res, token, rememberMe = true) {
-  const isProd = process.env.NODE_ENV === 'production';
+  const isCrossSite = isCrossOriginHttps(res);
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: isCrossSite,
+    sameSite: isCrossSite ? 'none' : 'lax',
     path: '/',
     ...(rememberMe ? { maxAge: 30 * 24 * 60 * 60 * 1000 } : {}),
   });
 }
 
 export function clearAuthCookie(res) {
-  const isProd = process.env.NODE_ENV === 'production';
+  const isCrossSite = isCrossOriginHttps(res);
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    secure: isCrossSite,
+    sameSite: isCrossSite ? 'none' : 'lax',
     path: '/',
   });
 }
