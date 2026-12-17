@@ -43,7 +43,7 @@ export default function AuthSelectPage() {
 
          
           <p className="text-[13.5px] text-neutral-500 dark:text-neutral-400 mt-1.5 max-w-[280px]">
-            Sign in to your existing shop or start a new AUTOZ ledger.
+            Sign in to your existing shop or start a new account
           </p>
         </motion.div>
 
@@ -97,7 +97,7 @@ export default function AuthSelectPage() {
                   Create Account
                 </h2>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                  Set up a private owner ledger in 1 minute
+                  Set up a private owner account in 1 minute
                 </p>
               </div>
 
