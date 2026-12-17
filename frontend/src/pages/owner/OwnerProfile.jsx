@@ -23,6 +23,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
+import AutozLogo from '../../components/AutozLogo';
 import ModalSheet from '../../components/ModalSheet';
 import { ProfileSkeleton } from '../../components/Skeletons';
 import ConfirmDialog from '../../components/ConfirmDialog';
@@ -246,11 +247,7 @@ export default function OwnerProfile() {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <img
-            src="/images/autoz-symbol-transparent.png"
-            alt="AUTOZ"
-            className="hidden sm:block w-12 h-12 object-contain opacity-90 select-none"
-          />
+          <AutozLogo variant="symbol" size={40} className="hidden sm:block opacity-90" />
           <ChevronRight className="w-5 h-5 text-neutral-400" />
         </div>
       </button>

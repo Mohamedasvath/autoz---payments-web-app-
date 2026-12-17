@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import AutozLogo from './AutozLogo';
 
 export default function SplashScreen({ onComplete }) {
   const prefersReducedMotion = useReducedMotion();
@@ -30,11 +31,7 @@ export default function SplashScreen({ onComplete }) {
         className="flex items-center gap-3"
       >
         <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white shadow-[0_6px_18px_rgba(0,40,140,0.22)] flex items-center justify-center p-2 shrink-0">
-          <img
-            src="/images/autoz-symbol-transparent.png"
-            alt="Autoz"
-            className="w-full h-full object-contain"
-          />
+          <AutozLogo variant="symbol" size={30} />
         </div>
 
         <span

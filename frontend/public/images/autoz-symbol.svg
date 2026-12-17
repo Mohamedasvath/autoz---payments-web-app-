@@ -1,90 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="autozBlueGrad" x1="64" y1="96" x2="448" y2="420" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1648D8" />
-      <stop offset="52%" stop-color="#2878F0" />
-      <stop offset="100%" stop-color="#63B5FF" />
-    </linearGradient>
-    <linearGradient id="autozHighlight" x1="120" y1="128" x2="360" y2="280" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </linearGradient>
-    <linearGradient id="autozTireGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10255E" />
-      <stop offset="100%" stop-color="#1648D8" />
+    <linearGradient id="azSymGrad" x1="100" y1="120" x2="416" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A2472" />
+      <stop offset="52%" stop-color="#007AFF" />
+      <stop offset="100%" stop-color="#38BDF8" />
     </linearGradient>
   </defs>
 
-  <!-- Far-side 3rd wheel (Rear Left) clearly separated for unmistakable 3-wheel identity -->
-  <circle cx="298" cy="355" r="24" fill="#1648D8" fill-opacity="0.36" />
-  <circle cx="298" cy="355" r="9" fill="#FFFFFF" fill-opacity="0.88" />
-
-  <!-- Main Indian Auto Rickshaw Body & Soft-Top Canopy Silhouette -->
+  <!-- Canopy + Lower Body + Cutouts (evenodd) -->
   <path
-    fill="url(#autozBlueGrad)"
-    d="M158 144 C228 122 316 125 376 152 C395 161 404 178 408 200 L418 284 C421 308 414 326 396 334 L394 334 C384 310 352 310 342 334 L198 334 C186 306 138 298 110 322 C96 312 94 282 104 252 L134 172 C140 156 148 147 158 144 Z"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    fill="url(#azSymGrad)"
+    d="M150 144 C205 124 300 124 358 138 C384 144 398 164 402 198 L412 310 C414 322 418 328 408 334 C394 304 354 306 344 338 C294 352 222 362 184 348 C176 318 148 298 118 296 C112 272 112 246 116 232 C122 204 132 174 142 156 C145 149 147 146 150 144 Z M158 166 L131 216 C128 221 130 226 136 226 L210 226 C216 226 220 223 221 218 L229 166 C230 160 226 156 220 156 L178 156 C169 156 162 159 158 166 Z M244 166 L236 328 C258 328 282 324 292 318 L292 164 Z M308 166 L306 248 L354 248 L350 198 C348 176 336 168 310 166 Z M146 260 A14 14 0 1 0 146 288 A14 14 0 1 0 146 260 Z"
   />
-
-  <!-- Soft glass sheen on roof canopy -->
+  <!-- Front Mudguard -->
   <path
-    fill="url(#autozHighlight)"
-    d="M162 148 C228 128 314 131 370 156 C382 161 390 170 394 182 C310 160 212 160 144 182 L152 160 C154 153 158 150 162 148 Z"
+    fill="url(#azSymGrad)"
+    d="M102 328 C114 302 158 302 178 332 C182 338 176 344 170 340 C150 324 126 324 112 336 C106 340 99 334 102 328 Z"
   />
-
-  <!-- Front Windshield Cutout + Minimal Handlebar -->
+  <!-- Front Wheel -->
   <path
-    fill="#FFFFFF"
-    fill-opacity="0.94"
-    d="M162 172 L214 172 C219 172 222 176 222 181 L222 236 C222 241 218 244 213 244 L126 244 C121 244 118 239 120 234 L144 182 C148 175 154 172 162 172 Z"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    fill="url(#azSymGrad)"
+    d="M136 332 A32 32 0 1 1 135.9 332 Z M136 350 A14 14 0 1 0 136.1 350 Z"
   />
+  <!-- Rear Wheel -->
   <path
-    d="M142 232 Q168 220 194 232"
-    stroke="#1648D8"
-    stroke-width="6.5"
-    stroke-linecap="round"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    fill="url(#azSymGrad)"
+    d="M376 320 A28 28 0 1 1 375.9 320 Z M376 336 A12 12 0 1 0 376.1 336 Z"
   />
-
-  <!-- Open Passenger Cabin Cutout (graceful curved Indian auto doorway step) -->
-  <path
-    fill="#FFFFFF"
-    fill-opacity="0.96"
-    d="M246 172 L322 172 C330 172 336 178 336 186 L336 254 C336 292 314 322 276 326 L246 326 C241 326 238 322 238 317 L238 180 C238 175 242 172 246 172 Z"
-  />
-
-  <!-- Iconic Rear Canvas Side Window -->
-  <rect x="354" y="180" width="38" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.92" />
-
-  <!-- Subtle Beltline Accent -->
-  <path
-    d="M116 256 L224 256"
-    stroke="#FFFFFF"
-    stroke-opacity="0.48"
-    stroke-width="5.5"
-    stroke-linecap="round"
-  />
-
-  <!-- Cyclops Front Headlight -->
-  <circle cx="114" cy="276" r="15" fill="#FFFFFF" />
-  <circle cx="114" cy="276" r="8" fill="#63B5FF" />
-
-  <!-- Arched Front Mudguard Fender -->
-  <path
-    d="M100 330 C118 302 180 302 198 332"
-    stroke="url(#autozBlueGrad)"
-    stroke-width="14"
-    stroke-linecap="round"
-  />
-
-  <!-- Wheel 1: Front Wheel -->
-  <circle cx="150" cy="362" r="36" fill="url(#autozTireGrad)" />
-  <circle cx="150" cy="362" r="15" fill="#FFFFFF" />
-  <circle cx="150" cy="362" r="6" fill="#2878F0" />
-
-  <!-- Wheel 2: Rear Outer Wheel -->
-  <circle cx="372" cy="362" r="36" fill="url(#autozTireGrad)" />
-  <circle cx="372" cy="362" r="15" fill="#FFFFFF" />
-  <circle cx="372" cy="362" r="6" fill="#2878F0" />
-
-  <!-- Ground Contact Shadow Bar -->
-  <rect x="110" y="408" width="298" height="6.5" rx="3.25" fill="#2878F0" fill-opacity="0.22" />
 </svg>

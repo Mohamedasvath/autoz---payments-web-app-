@@ -79,7 +79,8 @@
 
 /* Elevated iOS 16 Cards, Inputs, and Pills */
 .ios-card {
-  @apply rounded-[24px] bg-white/95 dark:bg-[#141926]/95 backdrop-blur-xl border border-slate-200/75 dark:border-white/[0.08] shadow-[0_6px_24px_rgba(15,23,42,0.04)];
+  @apply rounded-[24px] bg-white/95 dark:bg-[#141926]/95 backdrop-blur-xl border border-slate-200/75 dark:border-white/[0.08];
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
 }
 
 .ios-input {
@@ -87,7 +88,8 @@
 }
 
 .ios-btn-primary {
-  @apply w-full h-[50px] rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-[15px] tracking-tight flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(0,122,255,0.28)] active:scale-[0.985] transition disabled:opacity-60;
+  @apply w-full h-[50px] rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-[15px] tracking-tight flex items-center justify-center gap-2 active:scale-[0.985] transition disabled:opacity-60;
+  box-shadow: 0 8px 22px rgba(0, 122, 255, 0.28);
 }
 
 .ios-btn-secondary {
@@ -99,6 +101,7 @@
   0% {
     background-position: -200% 0;
   }
+
   100% {
     background-position: 200% 0;
   }

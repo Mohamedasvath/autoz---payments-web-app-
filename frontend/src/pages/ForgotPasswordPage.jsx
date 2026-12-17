@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Eye, EyeOff, KeyRound, Lock, Phone } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle';
+import AutozLogo from '../components/AutozLogo';
 import api, { getApiErrorMessage } from '../services/api';
 import { useToast } from '../context/ToastContext';
 
@@ -90,14 +91,7 @@ export default function ForgotPasswordPage() {
           <ArrowLeft className="w-4.5 h-4.5" />
         </Link>
 
-        <div className="inline-flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full bg-white dark:bg-[#192033] shadow-xs flex items-center justify-center p-1">
-            <img src="/images/autoz-icon.png" alt="AUTOZ" className="w-full h-full object-contain" />
-          </div>
-          <span className="text-base font-black tracking-[-0.03em] text-neutral-950 dark:text-white">
-            AUTOZ
-          </span>
-        </div>
+        <AutozLogo variant="wordmark" size={30} textClassName="text-[17px]" />
 
         <ThemeToggle compact />
       </header>

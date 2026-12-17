@@ -29,9 +29,8 @@ export default function ThemeToggle({ compact = false }) {
         <span>{isDark ? 'Dark Mode' : 'Light Mode'}</span>
       </span>
       <span
-        className={`w-10 h-6 rounded-full p-0.5 transition-colors flex items-center ${
-          isDark ? 'bg-yellow-400 justify-end' : 'bg-neutral-300 justify-start'
-        }`}
+        className={`w-10 h-6 rounded-full p-0.5 transition-colors flex items-center ${isDark ? 'bg-yellow-400 justify-end' : 'bg-neutral-300 justify-start'
+          }`}
       >
         <span className="w-5 h-5 rounded-full bg-white shadow-sm" />
       </span>

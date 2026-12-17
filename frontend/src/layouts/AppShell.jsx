@@ -103,18 +103,9 @@ export default function AppShell() {
       >
         <div className="px-2 mb-5 flex items-center justify-between gap-2">
           {sidebarCollapsed ? (
-            <div className="w-9 h-9 rounded-full bg-[#007AFF]/12 flex items-center justify-center p-1.5">
-              <AutozLogo variant="icon" size={24} />
-            </div>
+            <AutozLogo variant="icon" size={34} />
           ) : (
-            <div className="inline-flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-white dark:bg-[#1C2233] shadow-xs flex items-center justify-center p-1.5 border border-slate-200/80 dark:border-white/10">
-                <AutozLogo variant="icon" size={20} />
-              </div>
-              <span className="text-lg font-black tracking-[-0.03em] text-neutral-950 dark:text-white">
-                AUTOZ
-              </span>
-            </div>
+            <AutozLogo variant="wordmark" size={32} textClassName="text-[18px]" />
           )}
           <button
             type="button"
