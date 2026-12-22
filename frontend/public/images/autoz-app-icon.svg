@@ -1,36 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <defs>
-    <linearGradient id="azAppBg" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0A2472" />
-      <stop offset="52%" stop-color="#007AFF" />
-      <stop offset="100%" stop-color="#38BDF8" />
-    </linearGradient>
-    <radialGradient id="azAppGlow" cx="78%" cy="18%" r="65%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </radialGradient>
-  </defs>
+  <!-- Bold Matte Cobalt Graphic App Icon matching AUTOZ UI -->
+  <rect x="16" y="16" width="480" height="480" rx="124" fill="#164A94" stroke="#0A0A0C" stroke-width="18" />
 
-  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#azAppBg)" />
-  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#azAppGlow)" />
+  <!-- Subtle Geometric Road Accent Lines -->
+  <path d="M96 420 L416 420" stroke="#0F356E" stroke-width="10" stroke-linecap="round" />
 
   <!-- Auto-Rickshaw Silhouette -->
   <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
     fill="#FFFFFF"
-    d="M150 144 C205 124 300 124 358 138 C384 144 398 164 402 198 L406 242 L354 242 L350 198 C348 176 336 168 310 166 L302 252 L286 252 L288 164 L240 164 L232 238 L114 236 C116 218 128 182 142 156 C145 149 147 146 150 144 Z"
+    d="M150 144 C205 124 300 124 358 138 C384 144 398 164 402 198 L412 310 C414 322 418 328 408 334 C394 304 354 306 344 338 C294 352 222 362 184 348 C176 318 148 298 118 296 C112 272 112 246 116 232 C122 204 132 174 142 156 C145 149 147 146 150 144 Z M158 166 L131 216 C128 221 130 226 136 226 L210 226 C216 226 220 223 221 218 L229 166 C230 160 226 156 220 156 L178 156 C169 156 162 159 158 166 Z M244 166 L236 328 C258 328 282 324 292 318 L292 164 Z M308 166 L306 248 L354 248 L350 198 C348 176 336 168 310 166 Z"
   />
-  <!-- Windshield Inner Frame Cutout Visual (Blue Overlay on App Icon) -->
-  <path
-    fill="#0D5CE0"
-    d="M158 166 C162 159 169 156 178 156 L220 156 C226 156 230 160 229 166 L221 218 C220 223 216 226 210 226 L136 226 C130 226 128 221 131 216 L158 166 Z"
-  />
-  <!-- Lower Cabin & Front Nose -->
-  <path
-    fill="#FFFFFF"
-    d="M114 246 L236 248 L234 328 C258 328 282 324 294 318 L296 246 L354 246 L354 252 L408 252 L412 310 C414 322 418 328 408 334 C394 304 354 306 344 338 C294 352 222 362 184 348 C176 318 148 298 118 296 C114 282 112 262 114 246 Z"
-  />
-  <!-- Front Headlight -->
-  <circle cx="146" cy="274" r="14" fill="#0D5CE0" />
+  <!-- Signature Burnt-Orange Headlight -->
+  <circle cx="146" cy="274" r="15" fill="#E85D2A" />
   <!-- Front Curved Mudguard -->
   <path
     fill="#FFFFFF"
@@ -38,8 +21,8 @@
   />
   <!-- Front Wheel -->
   <circle cx="136" cy="364" r="32" fill="#FFFFFF" />
-  <circle cx="136" cy="364" r="14" fill="#0D5CE0" />
+  <circle cx="136" cy="364" r="13" fill="#0A0A0C" />
   <!-- Rear Wheel -->
   <circle cx="376" cy="348" r="28" fill="#FFFFFF" />
-  <circle cx="376" cy="348" r="12" fill="#0D5CE0" />
+  <circle cx="376" cy="348" r="11" fill="#0A0A0C" />
 </svg>

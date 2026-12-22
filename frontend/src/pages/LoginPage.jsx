@@ -30,6 +30,13 @@ function validateIdentifier(raw) {
   return { valid: true, value: digits };
 }
 
+function validatePassword(raw) {
+  if (!raw || !raw.trim()) {
+    return { valid: false, message: 'Please enter your password.' };
+  }
+  return { valid: true };
+}
+
 export default function LoginPage() {
   const { login } = useAuth();
   const toast = useToast();
@@ -45,21 +52,35 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
 
   const clearFieldError = (field) => {
+    if (submitError) setSubmitError('');
     setFieldErrors((prev) => (prev[field] ? { ...prev, [field]: '' } : prev));
+  };
+
+  const handleIdentifierBlur = () => {
+    const check = validateIdentifier(identifier);
+    setFieldErrors((prev) => ({ ...prev, identifier: check.valid ? '' : check.message }));
+  };
+
+  const handlePasswordBlur = () => {
+    const check = validatePassword(password);
+    setFieldErrors((prev) => ({ ...prev, password: check.valid ? '' : check.message }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const errors = {};
+    setSubmitError('');
 
+    const errors = {};
     const idCheck = validateIdentifier(identifier);
     if (!idCheck.valid) {
       errors.identifier = idCheck.message;
     }
-    if (!password) {
-      errors.password = 'Please enter your password.';
+    const pwCheck = validatePassword(password);
+    if (!pwCheck.valid) {
+      errors.password = pwCheck.message;
     }
 
     if (Object.keys(errors).length > 0) {
@@ -81,7 +102,8 @@ export default function LoginPage() {
       toast.success(`Welcome back, ${owner.name}`);
       navigate('/owner', { replace: true });
     } catch (err) {
-      const msg = getApiErrorMessage(err, 'Invalid email, phone number, or password.');
+      const msg = getApiErrorMessage(err, 'Invalid mobile number, email, or password.');
+      setSubmitError(msg);
       toast.error(msg);
     } finally {
       setSubmitting(false);
@@ -91,7 +113,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-[100dvh] w-full bg-[#0A0A0C] flex justify-center overflow-x-hidden">
       <div className="w-full max-w-md min-h-[100dvh] flex flex-col bg-[#0A0A0C]">
-        {/* Cobalt Blue Rounded-Bottom Hero Header (exact reference layout) */}
+        {/* Cobalt Blue Rounded-Bottom Hero Header */}
         <motion.section
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -161,6 +183,7 @@ export default function LoginPage() {
                   setIdentifier(e.target.value);
                   clearFieldError('identifier');
                 }}
+                onBlur={handleIdentifierBlur}
                 placeholder="9876543210 or owner@email.com"
                 aria-invalid={Boolean(fieldErrors.identifier)}
                 className={`w-full h-[52px] px-4 rounded-2xl bg-[#17171A] text-[15px] text-white placeholder:text-[#636366] border transition focus:outline-none ${
@@ -203,6 +226,7 @@ export default function LoginPage() {
                     setPassword(e.target.value);
                     clearFieldError('password');
                   }}
+                  onBlur={handlePasswordBlur}
                   placeholder="Enter your password"
                   aria-invalid={Boolean(fieldErrors.password)}
                   className={`w-full h-[52px] pl-4 pr-12 rounded-2xl bg-[#17171A] text-[15px] text-white placeholder:text-[#636366] border transition focus:outline-none ${
@@ -248,6 +272,15 @@ export default function LoginPage() {
               </span>
               <span>Remember me</span>
             </button>
+
+            {submitError && (
+              <div
+                role="alert"
+                className="px-4 py-3 rounded-2xl bg-rose-500/12 border border-rose-500/30 text-xs font-medium text-rose-300"
+              >
+                {submitError}
+              </div>
+            )}
 
             <div className="pt-2 space-y-3.5">
               <button

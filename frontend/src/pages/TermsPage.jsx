@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { triggerHaptic } from '../utils/haptics';
+import { setRegisterDraft } from '../utils/registerDraft';
 
 const TERMS_SECTIONS = [
   {
@@ -72,16 +73,8 @@ export default function TermsPage() {
 
   const handleAccept = () => {
     triggerHaptic('success');
-    try {
-      const existing = JSON.parse(sessionStorage.getItem('autoz_reg_draft') || '{}');
-      sessionStorage.setItem(
-        'autoz_reg_draft',
-        JSON.stringify({ ...existing, agreedTerms: true })
-      );
-    } catch {
-      // ignore storage failure
-    }
-    navigate('/register', { state: { acceptedTerms: true } });
+    setRegisterDraft({ hasReadTerms: true, agreedTerms: true });
+    navigate('/register', { replace: true, state: { hasReadTerms: true, acceptedTerms: true } });
   };
 
   return (

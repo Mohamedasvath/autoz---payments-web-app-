@@ -1,11 +1,11 @@
 {
   "name": "AUTOZ",
   "short_name": "AUTOZ",
-  "description": "Smart owner payments, daily collections, and monthly calendar tracking.",
+  "description": "Track, collect, and grow your daily shop payments.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F7FB",
-  "theme_color": "#007AFF",
+  "background_color": "#0A0A0C",
+  "theme_color": "#164A94",
   "orientation": "portrait-primary",
   "icons": [
     {

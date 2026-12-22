@@ -13,6 +13,11 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { getApiErrorMessage } from '../services/api';
 import { triggerHaptic } from '../utils/haptics';
+import {
+  clearRegisterDraft,
+  getRegisterDraft,
+  setRegisterDraft,
+} from '../utils/registerDraft';
 
 function normalizeIndianDigits(raw) {
   let digits = String(raw || '').replace(/\D/g, '');
@@ -35,11 +40,43 @@ function getPasswordStrength(pw) {
   return { score: 4, label: 'Strong', barClass: 'bg-emerald-400', textClass: 'text-emerald-400' };
 }
 
-function loadDraft() {
-  try {
-    return JSON.parse(sessionStorage.getItem('autoz_reg_draft') || '{}');
-  } catch {
-    return {};
+function validateRegisterField(field, values) {
+  const { name, shopName, phone, email, password, confirmPassword, hasReadTerms, agreedTerms } = values;
+  switch (field) {
+    case 'name':
+      return String(name || '').trim().length < 2
+        ? 'Owner full name must be at least 2 characters.'
+        : '';
+    case 'shopName':
+      return String(shopName || '').trim().length < 2
+        ? 'Please enter your business or shop name.'
+        : '';
+    case 'phone': {
+      const digits = normalizeIndianDigits(phone);
+      return !/^[6-9]\d{9}$/.test(digits)
+        ? 'Enter a valid 10-digit Indian mobile number.'
+        : '';
+    }
+    case 'email': {
+      const trimmedEmail = String(email || '').trim();
+      return trimmedEmail && !/^\S+@\S+\.\S+$/.test(trimmedEmail)
+        ? 'Please enter a valid email address.'
+        : '';
+    }
+    case 'password':
+      if (!password || !password.trim()) return 'Please create a password.';
+      if (password.length < 8) return 'Password must be at least 8 characters long.';
+      return '';
+    case 'confirmPassword':
+      if (!confirmPassword) return 'Please re-enter your password to confirm.';
+      if (password !== confirmPassword) return 'Passwords do not match.';
+      return '';
+    case 'terms':
+      return !hasReadTerms || !agreedTerms
+        ? 'Please open, read, and accept the Terms & Conditions.'
+        : '';
+    default:
+      return '';
   }
 }
 
@@ -57,13 +94,13 @@ export default function RegisterPage() {
   const passwordRef = useRef(null);
   const confirmRef = useRef(null);
 
-  const initialDraft = loadDraft();
-  const [name, setName] = useState(initialDraft.name || '');
-  const [shopName, setShopName] = useState(initialDraft.shopName || '');
-  const [email, setEmail] = useState(initialDraft.email || '');
-  const [phone, setPhone] = useState(initialDraft.phone || '');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const initialDraft = getRegisterDraft();
+  const [name, setName] = useState(initialDraft.name);
+  const [shopName, setShopName] = useState(initialDraft.shopName);
+  const [email, setEmail] = useState(initialDraft.email);
+  const [phone, setPhone] = useState(initialDraft.phone);
+  const [password, setPassword] = useState(initialDraft.password);
+  const [confirmPassword, setConfirmPassword] = useState(initialDraft.confirmPassword);
   const [hasReadTerms, setHasReadTerms] = useState(
     Boolean(location.state?.hasReadTerms || location.state?.acceptedTerms || initialDraft.hasReadTerms)
   );
@@ -75,45 +112,58 @@ export default function RegisterPage() {
   const [showConfirm, setShowConfirm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (location.state?.acceptedTerms || location.state?.hasReadTerms) {
       setHasReadTerms(true);
       setAgreedTerms(true);
+      setFieldErrors((prev) => (prev.terms ? { ...prev, terms: '' } : prev));
     }
   }, [location.state]);
 
-  const saveDraft = (overrides = {}) => {
-    try {
-      sessionStorage.setItem(
-        'autoz_reg_draft',
-        JSON.stringify({
-          name,
-          shopName,
-          email,
-          phone,
-          hasReadTerms,
-          agreedTerms,
-          ...overrides,
-        })
-      );
-    } catch {
-      // ignore
-    }
+  // Persist non-sensitive fields in sessionStorage & keep password/confirmPassword in memory across Terms navigation
+  useEffect(() => {
+    setRegisterDraft({
+      name,
+      shopName,
+      email,
+      phone,
+      password,
+      confirmPassword,
+      hasReadTerms,
+      agreedTerms,
+    });
+  }, [name, shopName, email, phone, password, confirmPassword, hasReadTerms, agreedTerms]);
+
+  const currentValues = {
+    name,
+    shopName,
+    phone,
+    email,
+    password,
+    confirmPassword,
+    hasReadTerms,
+    agreedTerms,
   };
 
-  useEffect(() => {
-    saveDraft();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name, shopName, email, phone, hasReadTerms, agreedTerms]);
-
   const clearFieldError = (field) => {
+    if (submitError) setSubmitError('');
     setFieldErrors((prev) => (prev[field] ? { ...prev, [field]: '' } : prev));
+  };
+
+  const handleFieldBlur = (field) => {
+    const err = validateRegisterField(field, currentValues);
+    setFieldErrors((prev) => ({ ...prev, [field]: err }));
+  };
+
+  const saveDraftNow = () => {
+    setRegisterDraft(currentValues);
   };
 
   const openTermsPage = () => {
     triggerHaptic('light');
-    saveDraft();
+    saveDraftNow();
     navigate('/terms');
   };
 
@@ -130,50 +180,22 @@ export default function RegisterPage() {
 
   const strength = getPasswordStrength(password);
   const passwordsMatch = Boolean(confirmPassword) && password === confirmPassword;
+  const passwordsMismatch = Boolean(confirmPassword) && password !== confirmPassword;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError('');
+
+    const fields = ['name', 'shopName', 'phone', 'email', 'password', 'confirmPassword', 'terms'];
     const errors = {};
-
-    const trimmedName = name.trim();
-    const trimmedShop = shopName.trim();
-    const digits = normalizeIndianDigits(phone);
-    const trimmedEmail = email.trim().toLowerCase();
-
-    if (trimmedName.length < 2) {
-      errors.name = 'Owner full name must be at least 2 characters.';
-    }
-    if (trimmedShop.length < 2) {
-      errors.shopName = 'Please enter your business or shop name.';
-    }
-    if (!/^[6-9]\d{9}$/.test(digits)) {
-      errors.phone = 'Enter a valid 10-digit Indian mobile number.';
-    }
-    if (trimmedEmail && !/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
-      errors.email = 'Please enter a valid email address.';
-    }
-    if (password.length < 8) {
-      errors.password = 'Password must be at least 8 characters long.';
-    }
-    if (!confirmPassword) {
-      errors.confirmPassword = 'Please re-enter your password to confirm.';
-    } else if (password !== confirmPassword) {
-      errors.confirmPassword = 'Password and Confirm Password do not match.';
-    }
-    if (!hasReadTerms || !agreedTerms) {
-      errors.terms = 'Please open, read, and accept the Terms & Conditions.';
+    for (const f of fields) {
+      const msg = validateRegisterField(f, currentValues);
+      if (msg) errors[f] = msg;
     }
 
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
-      const firstMsg =
-        errors.name ||
-        errors.shopName ||
-        errors.phone ||
-        errors.email ||
-        errors.password ||
-        errors.confirmPassword ||
-        errors.terms;
+      const firstMsg = fields.map((f) => errors[f]).find(Boolean);
       triggerHaptic('medium');
       toast.error(firstMsg);
 
@@ -191,24 +213,21 @@ export default function RegisterPage() {
     triggerHaptic('medium');
     try {
       const owner = await registerOwner({
-        name: trimmedName,
-        shopName: trimmedShop,
-        phone: digits,
-        email: trimmedEmail,
+        name: name.trim(),
+        shopName: shopName.trim(),
+        phone: normalizeIndianDigits(phone),
+        email: email.trim().toLowerCase(),
         password,
         confirmPassword,
         acceptedTerms: true,
       });
-      try {
-        sessionStorage.removeItem('autoz_reg_draft');
-      } catch {
-        // ignore
-      }
+      clearRegisterDraft();
       triggerHaptic('success');
       toast.success(`Welcome to AUTOZ, ${owner.name}!`);
       navigate('/owner', { replace: true });
     } catch (err) {
       const msg = getApiErrorMessage(err, 'Unable to create account. Please try again.');
+      setSubmitError(msg);
       toast.error(msg);
     } finally {
       setSubmitting(false);
@@ -272,11 +291,13 @@ export default function RegisterPage() {
                 id="reg-name"
                 type="text"
                 required
+                autoComplete="name"
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
                   clearFieldError('name');
                 }}
+                onBlur={() => handleFieldBlur('name')}
                 placeholder="Enter your full name"
                 aria-invalid={Boolean(fieldErrors.name)}
                 className={inputCls(fieldErrors.name)}
@@ -300,6 +321,7 @@ export default function RegisterPage() {
                   setShopName(e.target.value);
                   clearFieldError('shopName');
                 }}
+                onBlur={() => handleFieldBlur('shopName')}
                 placeholder="Enter your business name"
                 aria-invalid={Boolean(fieldErrors.shopName)}
                 className={inputCls(fieldErrors.shopName)}
@@ -329,12 +351,14 @@ export default function RegisterPage() {
                   type="tel"
                   required
                   inputMode="numeric"
+                  autoComplete="tel"
                   maxLength={14}
                   value={phone}
                   onChange={(e) => {
                     setPhone(e.target.value);
                     clearFieldError('phone');
                   }}
+                  onBlur={() => handleFieldBlur('phone')}
                   placeholder="10-digit mobile number"
                   aria-invalid={Boolean(fieldErrors.phone)}
                   className="flex-1 h-full px-3.5 bg-transparent text-[15px] text-white placeholder:text-[#636366] focus:outline-none min-w-0"
@@ -356,11 +380,13 @@ export default function RegisterPage() {
                 ref={emailRef}
                 id="reg-email"
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
                   clearFieldError('email');
                 }}
+                onBlur={() => handleFieldBlur('email')}
                 placeholder="owner@example.com"
                 aria-invalid={Boolean(fieldErrors.email)}
                 className={inputCls(fieldErrors.email)}
@@ -384,9 +410,14 @@ export default function RegisterPage() {
                   autoComplete="new-password"
                   value={password}
                   onChange={(e) => {
-                    setPassword(e.target.value);
+                    const nextVal = e.target.value;
+                    setPassword(nextVal);
                     clearFieldError('password');
+                    if (confirmPassword && nextVal === confirmPassword) {
+                      clearFieldError('confirmPassword');
+                    }
                   }}
+                  onBlur={() => handleFieldBlur('password')}
                   placeholder="Minimum 8 characters"
                   aria-invalid={Boolean(fieldErrors.password)}
                   className={`${inputCls(fieldErrors.password)} pr-12`}
@@ -432,6 +463,9 @@ export default function RegisterPage() {
                 {passwordsMatch && (
                   <span className="text-[11px] font-semibold text-emerald-400">Matches</span>
                 )}
+                {passwordsMismatch && (
+                  <span className="text-[11px] font-semibold text-rose-400">Does not match</span>
+                )}
               </div>
               <div className="relative">
                 <input
@@ -446,9 +480,10 @@ export default function RegisterPage() {
                     setConfirmPassword(e.target.value);
                     clearFieldError('confirmPassword');
                   }}
+                  onBlur={() => handleFieldBlur('confirmPassword')}
                   placeholder="Re-enter your password"
-                  aria-invalid={Boolean(fieldErrors.confirmPassword)}
-                  className={`${inputCls(fieldErrors.confirmPassword)} pr-12`}
+                  aria-invalid={Boolean(fieldErrors.confirmPassword || passwordsMismatch)}
+                  className={`${inputCls(fieldErrors.confirmPassword || passwordsMismatch)} pr-12`}
                 />
                 <button
                   type="button"
@@ -466,7 +501,7 @@ export default function RegisterPage() {
               )}
             </div>
 
-            {/* Terms & Conditions Box */}
+            {/* Terms & Conditions Box — keeps password intact in memory when visiting /terms */}
             <div
               className={`p-3.5 rounded-2xl border transition ${
                 fieldErrors.terms
@@ -498,7 +533,7 @@ export default function RegisterPage() {
                       to="/terms"
                       onClick={() => {
                         triggerHaptic('light');
-                        saveDraft();
+                        saveDraftNow();
                       }}
                       className="font-semibold text-[#6EA2F5] hover:underline"
                     >
@@ -509,7 +544,7 @@ export default function RegisterPage() {
                       to="/privacy"
                       onClick={() => {
                         triggerHaptic('light');
-                        saveDraft();
+                        saveDraftNow();
                       }}
                       className="font-semibold text-[#6EA2F5] hover:underline"
                     >
@@ -522,7 +557,7 @@ export default function RegisterPage() {
                     {hasReadTerms ? (
                       <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-emerald-400">
                         <CheckCircle2 className="w-3 h-3" />
-                        <span>Terms read</span>
+                        <span>Terms read — your form details are saved</span>
                       </span>
                     ) : (
                       <button
@@ -541,6 +576,15 @@ export default function RegisterPage() {
                 <p className="mt-1.5 text-[11.5px] font-medium text-rose-400">{fieldErrors.terms}</p>
               )}
             </div>
+
+            {submitError && (
+              <div
+                role="alert"
+                className="px-4 py-3 rounded-2xl bg-rose-500/12 border border-rose-500/30 text-xs font-medium text-rose-300"
+              >
+                {submitError}
+              </div>
+            )}
 
             <div className="pt-2 space-y-3.5">
               <button

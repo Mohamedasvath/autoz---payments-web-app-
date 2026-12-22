@@ -140,14 +140,24 @@ export default function OwnerHome() {
           </div>
         </div>
 
-        {/* Condensed Greeting + Owner Name */}
-        <div className="relative z-10 mt-5">
-          <p className="text-[12px] font-medium uppercase tracking-wider text-white/75">
-            {getTimeGreeting()} · {todayFormatted}
-          </p>
-          <h1 className="font-display font-extrabold uppercase text-[38px] sm:text-[44px] leading-[0.95] text-white mt-1 truncate">
-            {displayName}
-          </h1>
+        {/* Condensed Greeting + Full Owner Name + AUTOZ Isometric Graphic */}
+        <div className="relative z-10 mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="text-[11.5px] sm:text-[12px] font-medium uppercase tracking-wider text-white/75">
+              {getTimeGreeting()} · {todayFormatted}
+            </p>
+            <h1 className="font-display font-extrabold uppercase text-[38px] sm:text-[44px] leading-[0.95] text-white mt-1 break-words">
+              {displayName}
+            </h1>
+          </div>
+
+          <div className="w-full h-[112px] sm:w-[185px] sm:h-[108px] rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-[#164A94]">
+            <img
+              src="/images/autoz-cobalt-hero.jpg"
+              alt="AUTOZ Auto-Rickshaw"
+              className="w-full h-full object-cover object-[50%_74%] select-none pointer-events-none"
+            />
+          </div>
         </div>
 
         {/* Today's Collection Highlight + White Primary Pill CTA */}
