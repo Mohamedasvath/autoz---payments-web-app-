@@ -18,7 +18,7 @@ export default function EmptyState({
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 px-5 h-10 rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white text-sm font-semibold active:scale-95 transition"
+          className="mt-4 px-5 h-10 rounded-full bg-[#1B4F9C] hover:bg-[#154182] text-white text-sm font-semibold active:scale-95 transition"
         >
           {actionLabel}
         </button>

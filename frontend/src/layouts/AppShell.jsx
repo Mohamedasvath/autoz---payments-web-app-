@@ -94,23 +94,28 @@ export default function AppShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row ios-page-mist transition-colors duration-200">
-      {/* Desktop Sidebar */}
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#F2F4F8] dark:bg-[#0A0A0C] transition-colors duration-200">
+      {/* Desktop Obsidian Sidebar */}
       <motion.aside
         animate={{ width: sidebarCollapsed ? 84 : 256 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden md:flex md:flex-col md:fixed md:inset-y-0 z-30 bg-white/88 dark:bg-[#131724]/92 backdrop-blur-2xl border-r border-slate-200/70 dark:border-white/[0.08] px-3.5 py-5 overflow-hidden"
+        className="hidden md:flex md:flex-col md:fixed md:inset-y-0 z-30 bg-white dark:bg-[#111113] border-r border-slate-200/80 dark:border-white/[0.07] px-3.5 py-5 overflow-hidden"
       >
         <div className="px-2 mb-5 flex items-center justify-between gap-2">
           {sidebarCollapsed ? (
             <AutozLogo variant="icon" size={34} />
           ) : (
-            <AutozLogo variant="wordmark" size={32} textClassName="text-[18px]" />
+            <div className="flex items-center gap-2.5">
+              <AutozLogo variant="icon" size={32} />
+              <span className="font-display text-[24px] font-extrabold uppercase tracking-wide text-[#0A0A0C] dark:text-white leading-none">
+                AUTOZ
+              </span>
+            </div>
           )}
           <button
             type="button"
             onClick={() => setSidebarCollapsed((prev) => !prev)}
-            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#EEF2F9] dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-slate-200/70 dark:hover:bg-neutral-700 transition shrink-0"
+            className="w-8 h-8 rounded-full flex items-center justify-center bg-[#EAECEF] dark:bg-[#1C1C1F] text-neutral-700 dark:text-neutral-300 hover:bg-slate-200 dark:hover:bg-[#26262B] transition shrink-0 cursor-pointer"
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {sidebarCollapsed ? (
@@ -121,11 +126,13 @@ export default function AppShell() {
           </button>
         </div>
 
+        {/* High-Contrast Primary Add Payment Pill */}
         <button
           type="button"
           onClick={() => openAddPayment('Cash')}
-          className={`mb-4 h-11 rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(0,122,255,0.28)] active:scale-95 transition ${sidebarCollapsed ? 'px-0' : 'px-4'
-            }`}
+          className={`mb-5 h-11 rounded-full bg-[#1B4F9C] hover:bg-[#154182] dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-[#0A0A0C] font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition cursor-pointer ${
+            sidebarCollapsed ? 'px-0' : 'px-4'
+          }`}
           title="Add Payment"
         >
           <Plus className="w-4 h-4" strokeWidth={2.5} />
@@ -142,17 +149,19 @@ export default function AppShell() {
                 to={item.to}
                 end={item.end}
                 title={sidebarCollapsed ? item.label : undefined}
-                className={`relative flex items-center ${sidebarCollapsed ? 'justify-center px-0' : 'gap-3 px-4'
-                  } h-11 rounded-full text-sm font-semibold transition-colors ${active
+                className={`relative flex items-center ${
+                  sidebarCollapsed ? 'justify-center px-0' : 'gap-3 px-4'
+                } h-11 rounded-full text-sm font-semibold transition-colors ${
+                  active
                     ? 'text-white'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:bg-[#EEF2F9] dark:hover:bg-neutral-800/70'
-                  }`}
+                    : 'text-neutral-600 dark:text-[#8E8E93] hover:text-neutral-950 dark:hover:text-white hover:bg-[#EAECEF]/80 dark:hover:bg-white/[0.05]'
+                }`}
               >
                 {active && (
                   <motion.span
                     layoutId="desktopSidebarPill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#007AFF] shadow-xs"
+                    className="absolute inset-0 rounded-full bg-[#1B4F9C]"
                   />
                 )}
                 <Icon className="relative z-10 w-[18px] h-[18px] stroke-[2] shrink-0" />
@@ -162,19 +171,19 @@ export default function AppShell() {
           })}
         </nav>
 
-        <div className="pt-3 border-t border-slate-200/70 dark:border-white/[0.07] space-y-2.5">
+        <div className="pt-3 border-t border-slate-200/80 dark:border-white/[0.07] space-y-2.5">
           {!sidebarCollapsed && (
             <button
               type="button"
               onClick={() => setNotifOpen(true)}
-              className="w-full flex items-center justify-between px-4 py-2.5 rounded-full bg-[#EEF2F9] dark:bg-neutral-800/80 text-xs font-semibold text-neutral-800 dark:text-neutral-200"
+              className="w-full flex items-center justify-between px-4 py-2.5 rounded-full bg-[#EAECEF] dark:bg-[#1A1A1D] border border-transparent dark:border-white/[0.06] text-xs font-semibold text-neutral-900 dark:text-white cursor-pointer"
             >
               <span className="flex items-center gap-2">
                 <Bell className="w-4 h-4" />
                 <span>Notifications</span>
               </span>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#007AFF] text-white">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1B4F9C] text-white">
                   {unreadCount}
                 </span>
               )}
@@ -184,15 +193,16 @@ export default function AppShell() {
           {!sidebarCollapsed && <ThemeToggle />}
 
           <div
-            className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between gap-2 px-3.5'
-              } py-2.5 rounded-2xl bg-[#EEF2F9]/80 dark:bg-neutral-900 border border-slate-200/70 dark:border-white/[0.06]`}
+            className={`flex items-center ${
+              sidebarCollapsed ? 'justify-center' : 'justify-between gap-2 px-3.5'
+            } py-2.5 rounded-2xl bg-[#EAECEF]/80 dark:bg-[#17171A] border border-slate-200/70 dark:border-white/[0.06]`}
           >
             {!sidebarCollapsed && (
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-neutral-950 dark:text-white truncate">
+                <p className="text-xs font-semibold text-[#0A0A0C] dark:text-white truncate">
                   {user?.name}
                 </p>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
+                <p className="text-[11px] text-neutral-500 dark:text-[#8E8E93] truncate">
                   {user?.shopName || user?.phone || user?.email}
                 </p>
               </div>
@@ -200,7 +210,7 @@ export default function AppShell() {
             <button
               type="button"
               onClick={() => setLogoutConfirmOpen(true)}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition shrink-0"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-neutral-500 dark:text-[#8E8E93] hover:text-rose-500 hover:bg-rose-500/10 transition shrink-0 cursor-pointer"
               title="Sign Out"
               aria-label="Sign Out"
             >
@@ -212,8 +222,9 @@ export default function AppShell() {
 
       {/* Main Content */}
       <main
-        className={`flex-1 min-w-0 transition-[padding] duration-200 ${sidebarCollapsed ? 'md:pl-[84px]' : 'md:pl-[256px]'
-          }`}
+        className={`flex-1 min-w-0 transition-[padding] duration-200 ${
+          sidebarCollapsed ? 'md:pl-[84px]' : 'md:pl-[256px]'
+        }`}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-safe pb-28 md:pb-12">
           <AnimatePresence mode="wait">
@@ -237,10 +248,10 @@ export default function AppShell() {
         </div>
       </main>
 
-      {/* Instagram-Inspired 4-Tab iOS Bottom Bar + Centered Add (+) Pill (matching reference) */}
+      {/* Bold Obsidian Mobile Bottom Tab Bar + High-Contrast Add (+) Pill */}
       <nav
         aria-label="Bottom Navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/92 dark:bg-[#131724]/94 backdrop-blur-2xl border-t border-slate-200/75 dark:border-white/[0.08] shadow-[0_-10px_28px_rgba(15,23,42,0.06)] pb-safe"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#111113]/95 backdrop-blur-2xl border-t border-slate-200/80 dark:border-white/[0.08] pb-safe"
       >
         <div className="grid grid-cols-5 h-16 max-w-md mx-auto px-1 items-center relative">
           {LEFT_NAV_ITEMS.map((item) => {
@@ -254,16 +265,18 @@ export default function AppShell() {
                 className="flex flex-col items-center justify-center gap-1 h-12 rounded-2xl active:scale-95 transition-transform"
               >
                 <Icon
-                  className={`w-[21px] h-[21px] transition-colors ${active
-                    ? 'text-[#007AFF] stroke-[2.3]'
-                    : 'text-neutral-400 dark:text-neutral-500 stroke-[1.75]'
-                    }`}
+                  className={`w-[21px] h-[21px] transition-colors ${
+                    active
+                      ? 'text-[#1B4F9C] dark:text-white stroke-[2.3]'
+                      : 'text-neutral-400 dark:text-[#636366] stroke-[1.8]'
+                  }`}
                 />
                 <span
-                  className={`text-[10.5px] leading-none transition-colors ${active
-                    ? 'font-bold text-[#007AFF]'
-                    : 'font-medium text-neutral-500 dark:text-neutral-400'
-                    }`}
+                  className={`text-[10.5px] leading-none transition-colors ${
+                    active
+                      ? 'font-bold text-[#1B4F9C] dark:text-white'
+                      : 'font-medium text-neutral-500 dark:text-[#636366]'
+                  }`}
                 >
                   {item.label}
                 </span>
@@ -271,15 +284,15 @@ export default function AppShell() {
             );
           })}
 
-          {/* Centered iOS Quick Add Payment (+) FAB matching reference screenshot */}
+          {/* Centered Bold Add Payment (+) FAB */}
           <div className="flex justify-center items-center">
             <button
               type="button"
               onClick={() => openAddPayment('Cash')}
               aria-label="Add Customer Payment"
-              className="w-13 h-13 -mt-7 rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white flex items-center justify-center ring-[5px] ring-[#F5F7FB] dark:ring-[#0B0E17] shadow-[0_8px_22px_rgba(0,122,255,0.42)] active:scale-90 transition-transform"
+              className="w-13 h-13 -mt-6 rounded-full bg-[#1B4F9C] hover:bg-[#154182] dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-[#0A0A0C] flex items-center justify-center ring-[5px] ring-[#F2F4F8] dark:ring-[#0A0A0C] active:scale-90 transition-transform cursor-pointer"
             >
-              <Plus className="w-6 h-6" strokeWidth={2.5} />
+              <Plus className="w-6 h-6" strokeWidth={2.6} />
             </button>
           </div>
 
@@ -294,16 +307,18 @@ export default function AppShell() {
                 className="flex flex-col items-center justify-center gap-1 h-12 rounded-2xl active:scale-95 transition-transform"
               >
                 <Icon
-                  className={`w-[21px] h-[21px] transition-colors ${active
-                    ? 'text-[#007AFF] stroke-[2.3]'
-                    : 'text-neutral-400 dark:text-neutral-500 stroke-[1.75]'
-                    }`}
+                  className={`w-[21px] h-[21px] transition-colors ${
+                    active
+                      ? 'text-[#1B4F9C] dark:text-white stroke-[2.3]'
+                      : 'text-neutral-400 dark:text-[#636366] stroke-[1.8]'
+                  }`}
                 />
                 <span
-                  className={`text-[10.5px] leading-none transition-colors ${active
-                    ? 'font-bold text-[#007AFF]'
-                    : 'font-medium text-neutral-500 dark:text-neutral-400'
-                    }`}
+                  className={`text-[10.5px] leading-none transition-colors ${
+                    active
+                      ? 'font-bold text-[#1B4F9C] dark:text-white'
+                      : 'font-medium text-neutral-500 dark:text-[#636366]'
+                  }`}
                 >
                   {item.label}
                 </span>

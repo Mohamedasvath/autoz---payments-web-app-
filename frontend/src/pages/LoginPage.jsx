@@ -1,18 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Check,
-  Eye,
-  EyeOff,
-  Lock,
-  Phone,
-  ShieldCheck,
-} from 'lucide-react';
-import ThemeToggle from '../components/ThemeToggle';
-import AutozLogo from '../components/AutozLogo';
+import { ArrowLeft, Check, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { getApiErrorMessage } from '../services/api';
@@ -100,153 +89,109 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col ios-sky-wash relative overflow-hidden pt-safe pb-safe">
-      {/* Top Navigation Bar */}
-      <header className="relative z-10 max-w-md w-full mx-auto px-5 pt-4 sm:pt-6 flex items-center justify-between">
-        <Link
-          to="/auth"
-          aria-label="Back to account selection"
-          onClick={() => triggerHaptic('light')}
-          className="w-10 h-10 rounded-full bg-white/90 dark:bg-[#192033]/90 backdrop-blur-md shadow-xs border border-white/80 dark:border-white/10 flex items-center justify-center text-neutral-900 dark:text-white active:scale-95 transition"
+    <div className="min-h-[100dvh] w-full bg-[#0A0A0C] flex justify-center overflow-x-hidden">
+      <div className="w-full max-w-md min-h-[100dvh] flex flex-col bg-[#0A0A0C]">
+        {/* Cobalt Blue Rounded-Bottom Hero Header (exact reference layout) */}
+        <motion.section
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+          className="relative bg-[#164A94] rounded-b-[34px] overflow-hidden flex flex-col justify-between pt-safe"
         >
-          <ArrowLeft className="w-4.5 h-4.5" />
-        </Link>
+          <div className="relative z-10 px-5 pt-4 sm:pt-5 flex items-center justify-between">
+            <Link
+              to="/auth"
+              aria-label="Back to account selection"
+              onClick={() => triggerHaptic('light')}
+              className="w-10 h-10 rounded-full bg-black/20 hover:bg-black/30 text-white flex items-center justify-center active:scale-95 transition"
+            >
+              <ArrowLeft className="w-4.5 h-4.5" />
+            </Link>
+            <span className="font-display text-[19px] font-bold tracking-wide text-white uppercase">
+              AUTOZ
+            </span>
+            <div className="w-10" aria-hidden="true" />
+          </div>
 
-        <AutozLogo variant="wordmark" size={30} textClassName="text-[17px]" />
+          <div className="relative z-10 px-6 pt-3">
+            <h1 className="font-display font-extrabold uppercase text-[48px] sm:text-[54px] leading-[0.88] tracking-[-0.01em] text-white">
+              SIGN IN.
+              <br />
+              TRACK.
+              <br />
+              COLLECT.
+            </h1>
+            <p className="mt-2.5 text-[13px] leading-relaxed text-white/85 max-w-[260px]">
+              Access your daily collections, customer records, and monthly calendar.
+            </p>
+          </div>
 
-        <ThemeToggle compact />
-      </header>
+          <div className="relative w-full mt-1 -mb-1">
+            <img
+              src="/images/autoz-cobalt-hero.jpg"
+              alt="AUTOZ Auto-Rickshaw"
+              className="w-full h-[140px] sm:h-[160px] object-cover object-[50%_78%] select-none pointer-events-none"
+            />
+          </div>
+        </motion.section>
 
-      <main className="relative z-10 max-w-md w-full mx-auto px-5 my-auto py-5 space-y-4">
-        {/* Layered Wallet-Style Blue Hero Card (matching uploaded reference) */}
-        <motion.div
+        {/* Obsidian Dark Form Section */}
+        <motion.main
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          className="pt-2.5"
-        >
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="mx-6 h-3.5 -mt-3 rounded-t-[20px] bg-[#A5D2FF]/55 dark:bg-[#1E3A8A]/40"
-            />
-            <div
-              aria-hidden="true"
-              className="mx-3 h-3.5 -mt-2 rounded-t-[22px] bg-[#66B2FF]/70 dark:bg-[#1D4ED8]/55"
-            />
-
-            <div className="relative -mt-1.5 rounded-[26px] ios-wallet-gradient text-white p-5 shadow-[0_14px_34px_rgba(0,122,255,0.28)]">
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] font-semibold">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>Owner Sign In</span>
-                  </div>
-                  <h1 className="text-[26px] sm:text-[28px] font-bold tracking-[-0.03em] mt-2.5 leading-tight">
-                    Log In
-                  </h1>
-                  <p className="text-xs text-sky-100/85 mt-0.5">
-                    Access your daily shop payments
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-white/95 p-2 shadow-md shrink-0">
-                  <img
-                    src="/images/autoz-rickshaw-home.png"
-                    alt="AUTOZ Auto-Rickshaw"
-                    className="w-20 sm:w-24 h-auto object-contain select-none"
-                  />
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="px-2.5 py-1 rounded-full bg-[#0E1629]/65 text-[10.5px] font-semibold">
-                    Your App Your Payments
-                  </span>
-                  
-                </div>
-
-                <Link
-                  to="/register"
-                  onClick={() => triggerHaptic('light')}
-                  className="inline-flex items-center gap-1 px-3.5 h-8.5 rounded-full bg-white text-neutral-950 text-xs font-bold shadow-sm hover:bg-neutral-100 active:scale-95 transition shrink-0"
-                >
-                  <span>Register</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Clean Elevated Card-Style Form */}
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.36, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="ios-card rounded-[28px] p-5 sm:p-6"
+          className="flex-1 px-6 pt-6 pb-8 pb-safe flex flex-col justify-between"
         >
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-            {/* Mobile or Email Input */}
             <div>
               <label
                 htmlFor="owner-login-id"
-                className="block text-xs font-semibold text-neutral-600 dark:text-neutral-300 mb-1.5"
+                className="block text-[12px] font-medium text-[#8E8E93] mb-1.5 px-1"
               >
-                Mobile Number or Email *
+                Mobile Number or Email
               </label>
-              <div
-                className={`flex items-center gap-2.5 h-13 px-2 rounded-2xl border transition ${
+              <input
+                ref={idRef}
+                id="owner-login-id"
+                type="text"
+                required
+                autoComplete="username"
+                value={identifier}
+                onChange={(e) => {
+                  setIdentifier(e.target.value);
+                  clearFieldError('identifier');
+                }}
+                placeholder="9876543210 or owner@email.com"
+                aria-invalid={Boolean(fieldErrors.identifier)}
+                className={`w-full h-[52px] px-4 rounded-2xl bg-[#17171A] text-[15px] text-white placeholder:text-[#636366] border transition focus:outline-none ${
                   fieldErrors.identifier
-                    ? 'bg-rose-50/70 dark:bg-rose-500/10 border-rose-400 ring-2 ring-rose-500/20'
-                    : 'bg-[#F3F6FB] dark:bg-[#1A2133] border-slate-200/80 dark:border-white/[0.08] focus-within:bg-white dark:focus-within:bg-[#1F273E] focus-within:border-[#007AFF] focus-within:ring-4 focus-within:ring-[#007AFF]/12'
+                    ? 'border-rose-500 ring-2 ring-rose-500/20'
+                    : 'border-white/[0.06] focus:border-white/30'
                 }`}
-              >
-                <span className="w-9 h-9 rounded-xl bg-white dark:bg-[#252E47] text-[#007AFF] dark:text-sky-400 flex items-center justify-center shadow-2xs shrink-0">
-                  <Phone className="w-4 h-4" />
-                </span>
-                <input
-                  ref={idRef}
-                  id="owner-login-id"
-                  type="text"
-                  required
-                  autoComplete="username"
-                  value={identifier}
-                  onChange={(e) => {
-                    setIdentifier(e.target.value);
-                    clearFieldError('identifier');
-                  }}
-                  placeholder="9876543210 or owner@email.com"
-                  aria-invalid={Boolean(fieldErrors.identifier)}
-                  className="flex-1 h-full bg-transparent text-[14.5px] font-medium text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none min-w-0 pr-2"
-                />
-              </div>
+              />
               {fieldErrors.identifier && (
-                <p className="mt-1.5 text-[11.5px] font-semibold text-rose-600 dark:text-rose-400">
+                <p className="mt-1.5 text-[11.5px] font-medium text-rose-400 px-1">
                   {fieldErrors.identifier}
                 </p>
               )}
             </div>
 
-            {/* Password Input */}
             <div>
-              <label
-                htmlFor="owner-login-password"
-                className="block text-xs font-semibold text-neutral-600 dark:text-neutral-300 mb-1.5"
-              >
-                Password *
-              </label>
-              <div
-                className={`flex items-center gap-2.5 h-13 px-2 rounded-2xl border transition ${
-                  fieldErrors.password
-                    ? 'bg-rose-50/70 dark:bg-rose-500/10 border-rose-400 ring-2 ring-rose-500/20'
-                    : 'bg-[#F3F6FB] dark:bg-[#1A2133] border-slate-200/80 dark:border-white/[0.08] focus-within:bg-white dark:focus-within:bg-[#1F273E] focus-within:border-[#007AFF] focus-within:ring-4 focus-within:ring-[#007AFF]/12'
-                }`}
-              >
-                <span className="w-9 h-9 rounded-xl bg-white dark:bg-[#252E47] text-[#007AFF] dark:text-sky-400 flex items-center justify-center shadow-2xs shrink-0">
-                  <Lock className="w-4 h-4" />
-                </span>
+              <div className="flex items-center justify-between mb-1.5 px-1">
+                <label
+                  htmlFor="owner-login-password"
+                  className="block text-[12px] font-medium text-[#8E8E93]"
+                >
+                  Password
+                </label>
+                <Link
+                  to="/forgot-password"
+                  className="text-[12px] font-medium text-[#6EA2F5] hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+              <div className="relative">
                 <input
                   ref={passwordRef}
                   id="owner-login-password"
@@ -260,91 +205,80 @@ export default function LoginPage() {
                   }}
                   placeholder="Enter your password"
                   aria-invalid={Boolean(fieldErrors.password)}
-                  className="flex-1 h-full bg-transparent text-[14.5px] font-medium text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none min-w-0"
+                  className={`w-full h-[52px] pl-4 pr-12 rounded-2xl bg-[#17171A] text-[15px] text-white placeholder:text-[#636366] border transition focus:outline-none ${
+                    fieldErrors.password
+                      ? 'border-rose-500 ring-2 ring-rose-500/20'
+                      : 'border-white/[0.06] focus:border-white/30'
+                  }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition shrink-0 cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-[#8E8E93] hover:text-white transition cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {fieldErrors.password && (
-                <p className="mt-1.5 text-[11.5px] font-semibold text-rose-600 dark:text-rose-400">
+                <p className="mt-1.5 text-[11.5px] font-medium text-rose-400 px-1">
                   {fieldErrors.password}
                 </p>
               )}
             </div>
 
-            {/* Remember Me & Forgot Password */}
-            <div className="flex items-center justify-between gap-2 pt-0.5">
+            <button
+              type="button"
+              role="checkbox"
+              aria-checked={rememberMe}
+              onClick={() => {
+                triggerHaptic('light');
+                setRememberMe((prev) => !prev);
+              }}
+              className="inline-flex items-center gap-2.5 text-[12.5px] font-medium text-[#A1A1AA] px-1 cursor-pointer"
+            >
+              <span
+                className={`w-4.5 h-4.5 rounded-md flex items-center justify-center border transition ${
+                  rememberMe
+                    ? 'bg-white border-white text-[#0A0A0C]'
+                    : 'border-white/25 bg-transparent'
+                }`}
+              >
+                {rememberMe && <Check className="w-3 h-3 stroke-[3]" />}
+              </span>
+              <span>Remember me</span>
+            </button>
+
+            <div className="pt-2 space-y-3.5">
               <button
-                type="button"
-                role="checkbox"
-                aria-checked={rememberMe}
-                onClick={() => {
-                  triggerHaptic('light');
-                  setRememberMe((prev) => !prev);
-                }}
-                className="inline-flex items-center gap-2 text-xs font-medium text-neutral-600 dark:text-neutral-300 cursor-pointer"
-              >
-                <span
-                  className={`w-4.5 h-4.5 rounded-md flex items-center justify-center border transition ${
-                    rememberMe
-                      ? 'bg-[#007AFF] border-[#007AFF] text-white'
-                      : 'border-neutral-300 dark:border-neutral-700'
-                  }`}
-                >
-                  {rememberMe && <Check className="w-3 h-3 stroke-[2.5]" />}
-                </span>
-                <span>Remember Me</span>
-              </button>
-
-              <Link
-                to="/forgot-password"
-                className="text-xs font-semibold text-[#007AFF] dark:text-sky-400 hover:underline"
-              >
-                Forgot Password?
-              </Link>
-            </div>
-
-            {/* Card-Matched Gradient Pill Action Button with White Pill Arrow */}
-            <div className="pt-2 space-y-3">
-              <motion.button
-                whileTap={{ scale: 0.985 }}
                 type="submit"
                 disabled={submitting}
-                className="group w-full h-13.5 rounded-full ios-wallet-gradient text-white font-semibold text-[15px] pl-6 pr-2 flex items-center justify-between shadow-[0_12px_26px_rgba(0,122,255,0.28)] disabled:opacity-60 transition cursor-pointer"
+                className="w-full h-[54px] rounded-full bg-white hover:bg-neutral-100 text-[#0A0A0C] text-[15px] font-semibold flex items-center justify-center gap-2 active:scale-[0.985] transition disabled:opacity-60 cursor-pointer"
               >
-                <span>{submitting ? 'Logging in...' : 'Log In'}</span>
-                <span className="inline-flex items-center gap-1 px-4 h-9.5 rounded-full bg-white text-neutral-950 text-xs font-bold shadow-xs group-hover:scale-[1.03] transition-transform">
-                  {submitting ? (
-                    <span className="w-3.5 h-3.5 rounded-full border-2 border-neutral-950 border-t-transparent animate-spin" />
-                  ) : (
-                    <>
-                      <span>Enter</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </>
-                  )}
-                </span>
-              </motion.button>
+                {submitting ? (
+                  <span className="w-4 h-4 rounded-full border-2 border-[#0A0A0C] border-t-transparent animate-spin" />
+                ) : (
+                  'Sign in'
+                )}
+              </button>
 
-              <p className="text-center text-xs text-neutral-500 dark:text-neutral-400">
-                New to AUTOZ?{' '}
-                <Link
-                  to="/register"
-                  onClick={() => triggerHaptic('light')}
-                  className="font-bold text-[#007AFF] dark:text-sky-400 hover:underline"
-                >
-                  Create Account
-                </Link>
-              </p>
+              <div className="flex items-center gap-3 px-2" aria-hidden="true">
+                <span className="flex-1 h-px bg-white/[0.08]" />
+                <span className="text-[11px] font-medium text-[#8E8E93]">or</span>
+                <span className="flex-1 h-px bg-white/[0.08]" />
+              </div>
+
+              <Link
+                to="/register"
+                onClick={() => triggerHaptic('light')}
+                className="w-full h-[54px] rounded-full bg-[#17171A] hover:bg-[#222226] border border-white/[0.08] text-white text-[15px] font-medium flex items-center justify-center active:scale-[0.985] transition"
+              >
+                Create new account
+              </Link>
             </div>
           </form>
-        </motion.div>
-      </main>
+        </motion.main>
+      </div>
     </div>
   );
 }

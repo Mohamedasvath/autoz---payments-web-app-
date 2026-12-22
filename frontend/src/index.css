@@ -5,6 +5,12 @@
 @layer base {
   :root {
     color-scheme: light;
+    --autoz-cobalt: #1b4f9c;
+    --autoz-cobalt-deep: #133c7a;
+    --autoz-cobalt-bright: #2a65bd;
+    --autoz-obsidian: #0a0a0c;
+    --autoz-surface: #17171a;
+    --autoz-surface-elevated: #1f1f23;
   }
 
   .dark {
@@ -15,8 +21,8 @@
   body {
     overflow-x: hidden;
     scroll-behavior: smooth;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans",
-      "Inter", system-ui, sans-serif;
+    font-family: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+      system-ui, sans-serif;
     font-optical-sizing: auto;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-tap-highlight-color: transparent;
@@ -25,8 +31,13 @@
   }
 
   body {
-    @apply bg-[#F5F7FB] text-[#111827] dark:bg-[#0B0E17] dark:text-neutral-100 transition-colors duration-200;
+    @apply bg-[#F2F4F8] text-[#0A0A0C] dark:bg-[#0A0A0C] dark:text-[#F5F5F7] transition-colors duration-200;
   }
+}
+
+.font-display {
+  font-family: "Barlow Condensed", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .tabular-nums {
@@ -41,62 +52,59 @@
   padding-top: env(safe-area-inset-top);
 }
 
-/* Signature iOS 16 Soft Sky-Blue & Lavender Cloud Wash (matching reference) */
+/* Bold App Canvas — Cobalt Hero + Obsidian Sheet System */
 .ios-sky-wash {
-  background-color: #f5f7fb;
-  background-image: radial-gradient(circle at 18% 6%, rgba(0, 122, 255, 0.28), transparent 48%),
-    radial-gradient(circle at 82% 8%, rgba(124, 116, 230, 0.22), transparent 46%),
-    linear-gradient(180deg, #cbe4ff 0%, #e7f1ff 36%, #f5f7fb 74%);
+  background-color: #f2f4f8;
 }
 
 .dark .ios-sky-wash {
-  background-color: #0b0e17;
-  background-image: radial-gradient(circle at 18% 6%, rgba(0, 122, 255, 0.22), transparent 48%),
-    radial-gradient(circle at 82% 8%, rgba(124, 116, 230, 0.16), transparent 46%),
-    linear-gradient(180deg, #0d1c3d 0%, #0f162b 42%, #0b0e17 85%);
+  background-color: #0a0a0c;
 }
 
-/* Continuous Top Airy Sky Cloud Wash for Authenticated Screens */
 .ios-page-mist {
-  background-color: #f5f7fb;
-  background-image: radial-gradient(circle at 18% 0px, rgba(0, 122, 255, 0.22), transparent 360px),
-    radial-gradient(circle at 82% 0px, rgba(124, 116, 230, 0.16), transparent 360px),
-    linear-gradient(180deg, #d7ebff 0px, #eaf3ff 140px, #f5f7fb 280px);
+  background-color: #f2f4f8;
 }
 
 .dark .ios-page-mist {
-  background-color: #0b0e17;
-  background-image: radial-gradient(circle at 18% 0px, rgba(0, 122, 255, 0.16), transparent 320px),
-    radial-gradient(circle at 82% 0px, rgba(124, 116, 230, 0.12), transparent 320px),
-    linear-gradient(180deg, #0e1c3a 0px, #0b0e17 260px);
+  background-color: #0a0a0c;
 }
 
-/* Monthly Earnings Deep Navy -> iOS Blue -> Soft Lavender Card Gradient */
+/* Signature Bold Cobalt Hero Surface (matching reference) */
 .ios-wallet-gradient {
-  background: radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.35), transparent 46%),
-    linear-gradient(135deg, #007aff 0%, #1665e8 52%, #0f1d42 100%);
+  background: linear-gradient(165deg, #2159ad 0%, #1b4f9c 55%, #133c7a 100%);
 }
 
-/* Elevated iOS 16 Cards, Inputs, and Pills */
+.app-cobalt-hero {
+  background-color: #1b4f9c;
+  background-image: linear-gradient(180deg, #1d55a6 0%, #1a4d98 65%, #164286 100%);
+}
+
+/* Crisp High-Contrast App Cards */
 .ios-card {
-  @apply rounded-[24px] bg-white/95 dark:bg-[#141926]/95 backdrop-blur-xl border border-slate-200/75 dark:border-white/[0.08];
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+  @apply rounded-[24px] bg-white dark:bg-[#161619] border border-slate-200/80 dark:border-white/[0.08];
+  box-shadow: 0 2px 12px rgba(10, 10, 12, 0.04);
 }
 
+.dark .ios-card {
+  box-shadow: none;
+}
+
+/* Rounded Pill-Style App Inputs */
 .ios-input {
-  @apply w-full h-12 rounded-2xl bg-[#EEF2F9] dark:bg-[#1C2233] border border-transparent focus:border-[#007AFF]/40 text-[15px] text-neutral-950 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30 transition;
+  @apply w-full h-13 rounded-2xl bg-[#EAECEF] dark:bg-[#1A1A1D] border border-transparent focus:border-[#1B4F9C] dark:focus:border-white/30 text-[15px] text-[#0A0A0C] dark:text-white placeholder:text-neutral-500 dark:placeholder:text-[#8E8E93] focus:outline-none focus:ring-2 focus:ring-[#1B4F9C]/25 dark:focus:ring-white/15 transition;
 }
 
+/* Primary High-Contrast Pill Button (White on Obsidian, Cobalt on Light) */
 .ios-btn-primary {
-  @apply w-full h-[50px] rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-[15px] tracking-tight flex items-center justify-center gap-2 active:scale-[0.985] transition disabled:opacity-60;
-  box-shadow: 0 8px 22px rgba(0, 122, 255, 0.28);
+  @apply w-full h-[52px] rounded-full bg-[#1B4F9C] hover:bg-[#154182] dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-[#0A0A0C] font-semibold text-[15px] tracking-tight flex items-center justify-center gap-2 active:scale-[0.985] transition disabled:opacity-60 cursor-pointer;
 }
 
+/* Secondary Muted Pill Button */
 .ios-btn-secondary {
-  @apply w-full h-[50px] rounded-full bg-[#EEF2F9] hover:bg-[#E2E8F4] dark:bg-[#1C2233] dark:hover:bg-[#242C42] text-neutral-900 dark:text-white font-semibold text-[15px] tracking-tight flex items-center justify-center gap-2 active:scale-[0.985] transition disabled:opacity-60;
+  @apply w-full h-[52px] rounded-full bg-[#EAECEF] hover:bg-[#DFE3E8] dark:bg-[#1A1A1D] dark:hover:bg-[#242428] text-[#0A0A0C] dark:text-white border border-transparent dark:border-white/[0.08] font-medium text-[15px] tracking-tight flex items-center justify-center gap-2 active:scale-[0.985] transition disabled:opacity-60 cursor-pointer;
 }
 
-/* Subtle iOS Shimmer for Skeletons */
+/* Subtle Shimmer for Skeletons */
 @keyframes iosShimmer {
   0% {
     background-position: -200% 0;
@@ -114,11 +122,11 @@
 }
 
 .dark .ios-shimmer {
-  background: linear-gradient(90deg, rgba(30, 41, 59, 0.6) 25%, rgba(51, 65, 85, 0.75) 50%, rgba(30, 41, 59, 0.6) 75%);
+  background: linear-gradient(90deg, rgba(26, 26, 29, 0.9) 25%, rgba(42, 42, 47, 0.9) 50%, rgba(26, 26, 29, 0.9) 75%);
   background-size: 200% 100%;
 }
 
-/* Subtle clean scrollbar */
+/* Clean Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -129,6 +137,6 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(142, 142, 147, 0.35);
   border-radius: 9999px;
 }

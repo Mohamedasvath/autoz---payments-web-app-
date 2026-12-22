@@ -86,19 +86,19 @@ export default function TermsPage() {
 
   return (
     <div className="min-h-screen ios-page-mist flex flex-col pt-safe pb-safe">
-      {/* iOS Sticky Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-white/85 dark:bg-[#131724]/90 backdrop-blur-2xl border-b border-slate-200/70 dark:border-white/[0.08]">
+      {/* Sticky Navigation Bar */}
+      <header className="sticky top-0 z-30 bg-[#1B4F9C] text-white">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#007AFF] active:opacity-70 transition"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-white active:opacity-70 transition cursor-pointer"
           >
             <ArrowLeft className="w-4.5 h-4.5" />
             <span>Back</span>
           </button>
 
-          <h1 className="text-sm sm:text-base font-semibold text-neutral-950 dark:text-white truncate">
+          <h1 className="font-display text-lg font-bold uppercase tracking-wide text-white truncate">
             Terms &amp; Conditions
           </h1>
 

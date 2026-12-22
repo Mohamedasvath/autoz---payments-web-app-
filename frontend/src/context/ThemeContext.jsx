@@ -11,7 +11,7 @@ export function ThemeProvider({ children }) {
   const [themeMode, setThemeMode] = useState(() => {
     const saved = localStorage.getItem('autoz_theme_mode');
     if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
-    return 'light';
+    return 'dark';
   });
 
   const [systemDark, setSystemDark] = useState(getSystemPrefersDark);

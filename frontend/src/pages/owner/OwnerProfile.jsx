@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Building2,
   Calendar,
@@ -23,7 +24,6 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
-import AutozLogo from '../../components/AutozLogo';
 import ModalSheet from '../../components/ModalSheet';
 import { ProfileSkeleton } from '../../components/Skeletons';
 import ConfirmDialog from '../../components/ConfirmDialog';
@@ -31,38 +31,28 @@ import api, { getApiErrorMessage } from '../../services/api';
 import { formatDateLabel } from '../../utils/formatters';
 import { triggerHaptic } from '../../utils/haptics';
 
-function SettingsRow({
-  icon: Icon,
-  iconBg,
-  label,
-  value,
-  onClick,
-  to,
-  trailing,
-}) {
+function SettingsRow({ icon: Icon, label, value, onClick, to, trailing }) {
   const inner = (
     <>
       <div className="flex items-center gap-3 min-w-0">
-        <div
-          className={`w-8 h-8 rounded-[9px] flex items-center justify-center text-white shrink-0 shadow-2xs ${iconBg}`}
-        >
-          <Icon className="w-4 h-4 stroke-[2.1]" />
+        <div className="w-9 h-9 rounded-full bg-[#EAECEF] dark:bg-[#222226] text-[#1B4F9C] dark:text-white flex items-center justify-center shrink-0">
+          <Icon className="w-4 h-4 stroke-[2]" />
         </div>
-        <span className="text-[14.5px] font-medium text-neutral-950 dark:text-white truncate">
+        <span className="text-[14.5px] font-medium text-[#0A0A0C] dark:text-white truncate">
           {label}
         </span>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0 ml-3 max-w-[52%]">
+      <div className="flex items-center gap-2 shrink-0 ml-3 max-w-[54%]">
         {trailing || (
           <>
             {value && (
-              <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400 truncate">
+              <span className="text-xs font-medium text-neutral-500 dark:text-[#8E8E93] truncate">
                 {value}
               </span>
             )}
             {(onClick || to) && (
-              <ChevronRight className="w-4 h-4 text-neutral-400 shrink-0" />
+              <ChevronRight className="w-4 h-4 text-neutral-400 dark:text-[#636366] shrink-0" />
             )}
           </>
         )}
@@ -71,7 +61,7 @@ function SettingsRow({
   );
 
   const rowCls =
-    'w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/90 dark:hover:bg-white/[0.03] active:bg-slate-100/80 dark:active:bg-white/[0.06] transition';
+    'w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-white/[0.03] active:bg-slate-100 dark:active:bg-white/[0.06] transition cursor-pointer';
 
   if (to) {
     return (
@@ -108,7 +98,6 @@ export default function OwnerProfile() {
   const [activeSheet, setActiveSheet] = useState(null); // 'personal' | 'shop' | 'password' | null
   const [logoutOpen, setLogoutOpen] = useState(false);
 
-  // Personal + Shop form state
   const [name, setName] = useState(user?.name || '');
   const [shopName, setShopName] = useState(user?.shopName || '');
   const [phone, setPhone] = useState(user?.phone || '');
@@ -117,7 +106,6 @@ export default function OwnerProfile() {
   const [vehicleModel, setVehicleModel] = useState(user?.vehicleModel || '');
   const [savingProfile, setSavingProfile] = useState(false);
 
-  // Password form state
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -212,69 +200,71 @@ export default function OwnerProfile() {
     .join('');
 
   return (
-    <div className="space-y-6 pt-4 sm:pt-6 max-w-2xl">
-      <header>
-        <h1 className="text-[28px] font-bold tracking-[-0.03em] text-neutral-950 dark:text-white">
+    <div className="space-y-5 pt-3 sm:pt-5 max-w-2xl">
+      {/* Bold Cobalt Profile Hero Card (matching Home / Customers / Monthly) */}
+      <motion.header
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-[28px] bg-[#164A94] text-white p-5 sm:p-6"
+      >
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-white/75">
+          Account &amp; Preferences
+        </p>
+        <h1 className="font-display font-extrabold uppercase text-[38px] sm:text-[44px] leading-[0.95] text-white mt-1">
           Settings
         </h1>
-      </header>
 
-      {/* Apple ID-Style Owner Profile Card */}
-      <button
-        type="button"
-        onClick={() => {
-          triggerHaptic('light');
-          setActiveSheet('personal');
-        }}
-        className="w-full text-left ios-card p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-[#007AFF]/40 active:scale-[0.99] transition"
-      >
-        <div className="flex items-center gap-4 min-w-0">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#1648D8] via-[#2878F0] to-[#63B5FF] text-white flex items-center justify-center text-xl font-bold shrink-0 shadow-[0_8px_20px_rgba(22,72,216,0.28)]">
-            {initials || 'AO'}
+        <div className="mt-5 pt-4 border-t border-white/15 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-14 h-14 rounded-full bg-white text-[#0A0A0C] flex items-center justify-center font-display font-extrabold text-[22px] shrink-0">
+              {initials || 'AO'}
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-[17px] font-bold text-white truncate">{user?.name}</h2>
+              <p className="text-xs font-medium text-white/80 truncate">
+                {user?.shopName || 'AUTOZ Shop Owner'}
+              </p>
+              <p className="text-[11.5px] text-white/65 truncate mt-0.5">
+                {user?.phone ? `+91 ${user.phone}` : ''}
+                {user?.email ? ` · ${user.email}` : ''}
+              </p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <h2 className="text-lg font-bold text-neutral-950 dark:text-white truncate">
-              {user?.name}
-            </h2>
-            <p className="text-xs font-semibold text-[#007AFF] truncate mt-0.5">
-              {user?.shopName || 'AUTOZ Shop Owner'}
-            </p>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate mt-0.5">
-              {user?.phone ? `+91 ${user.phone}` : ''}
-              {user?.email ? ` · ${user.email}` : ''}
-            </p>
-          </div>
-        </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <AutozLogo variant="symbol" size={40} className="hidden sm:block opacity-90" />
-          <ChevronRight className="w-5 h-5 text-neutral-400" />
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic('light');
+              setActiveSheet('personal');
+            }}
+            className="px-4 h-9 rounded-full bg-white hover:bg-neutral-100 text-[#0A0A0C] text-xs font-semibold shrink-0 active:scale-95 transition cursor-pointer"
+          >
+            Edit
+          </button>
         </div>
-      </button>
+      </motion.header>
 
-      {/* Group 1: Account & Shop */}
-      <section className="space-y-1.5">
-        <p className="px-4 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+      {/* Group 1: Account */}
+      <section className="space-y-2">
+        <p className="px-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-[#8E8E93]">
           Account
         </p>
-        <div className="ios-card rounded-[22px] divide-y divide-slate-100 dark:divide-white/[0.06] overflow-hidden">
+        <div className="ios-card divide-y divide-slate-100 dark:divide-white/[0.06] overflow-hidden">
           <SettingsRow
             icon={User}
-            iconBg="bg-[#007AFF]"
             label="Personal Details"
             value={user?.name}
             onClick={() => setActiveSheet('personal')}
           />
           <SettingsRow
             icon={Building2}
-            iconBg="bg-indigo-500"
             label="Shop & Vehicle Details"
             value={user?.shopName || user?.vehicleNumber || 'Set up'}
             onClick={() => setActiveSheet('shop')}
           />
           <SettingsRow
             icon={KeyRound}
-            iconBg="bg-amber-500"
             label="Change Password"
             value="Update"
             onClick={() => setActiveSheet('password')}
@@ -282,18 +272,17 @@ export default function OwnerProfile() {
         </div>
       </section>
 
-      {/* Group 2: Appearance & Preferences */}
-      <section className="space-y-1.5">
-        <p className="px-4 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+      {/* Group 2: Preferences */}
+      <section className="space-y-2">
+        <p className="px-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-[#8E8E93]">
           Preferences
         </p>
-        <div className="ios-card rounded-[22px] divide-y divide-slate-100 dark:divide-white/[0.06] overflow-hidden">
+        <div className="ios-card divide-y divide-slate-100 dark:divide-white/[0.06] overflow-hidden">
           <SettingsRow
             icon={themeMode === 'dark' ? Moon : Sun}
-            iconBg="bg-violet-500"
             label="Appearance"
             trailing={
-              <div className="inline-flex p-0.5 rounded-full bg-[#EEF2F9] dark:bg-[#1C2233]">
+              <div className="inline-flex p-0.5 rounded-full bg-[#EAECEF] dark:bg-[#222226]">
                 {[
                   { id: 'light', label: 'Light', icon: Sun },
                   { id: 'dark', label: 'Dark', icon: Moon },
@@ -308,10 +297,11 @@ export default function OwnerProfile() {
                         triggerHaptic('light');
                         setThemeMode(id);
                       }}
-                      className={`px-2.5 h-7 rounded-full flex items-center gap-1 text-[11px] font-semibold transition ${active
-                        ? 'bg-white dark:bg-[#007AFF] text-[#007AFF] dark:text-white shadow-2xs'
-                        : 'text-neutral-500 dark:text-neutral-400'
-                        }`}
+                      className={`px-2.5 h-7 rounded-full flex items-center gap-1 text-[11px] font-semibold transition cursor-pointer ${
+                        active
+                          ? 'bg-[#1B4F9C] dark:bg-white text-white dark:text-[#0A0A0C]'
+                          : 'text-neutral-600 dark:text-[#8E8E93]'
+                      }`}
                     >
                       <Icon className="w-3 h-3" />
                       <span>{label}</span>
@@ -323,22 +313,19 @@ export default function OwnerProfile() {
           />
           <SettingsRow
             icon={IndianRupee}
-            iconBg="bg-emerald-500"
             label="Currency"
             value={`INR (${settings?.currencySymbol || '₹'})`}
           />
           <SettingsRow
             icon={Calendar}
-            iconBg="bg-sky-500"
             label="Member Since"
             value={user?.createdAt ? formatDateLabel(user.createdAt, dateFormat) : '—'}
           />
           <SettingsRow
             icon={ShieldCheck}
-            iconBg="bg-teal-500"
             label="Owner Data Isolation"
             trailing={
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold">
                 Protected
               </span>
             }
@@ -346,38 +333,28 @@ export default function OwnerProfile() {
         </div>
       </section>
 
-      {/* Group 3: Legal & Privacy */}
-      <section className="space-y-1.5">
-        <p className="px-4 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+      {/* Group 3: Legal */}
+      <section className="space-y-2">
+        <p className="px-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-[#8E8E93]">
           Legal
         </p>
-        <div className="ios-card rounded-[22px] divide-y divide-slate-100 dark:divide-white/[0.06] overflow-hidden">
-          <SettingsRow
-            icon={FileText}
-            iconBg="bg-slate-600"
-            label="Terms & Conditions"
-            to="/terms"
-          />
-          <SettingsRow
-            icon={Lock}
-            iconBg="bg-[#1648D8]"
-            label="Privacy Policy"
-            to="/privacy"
-          />
+        <div className="ios-card divide-y divide-slate-100 dark:divide-white/[0.06] overflow-hidden">
+          <SettingsRow icon={FileText} label="Terms & Conditions" to="/terms" />
+          <SettingsRow icon={Lock} label="Privacy Policy" to="/privacy" />
         </div>
       </section>
 
-      {/* Standalone iOS Sign Out Button */}
+      {/* High-Contrast Log Out Pill */}
       <button
         type="button"
         onClick={() => {
           triggerHaptic('medium');
           setLogoutOpen(true);
         }}
-        className="w-full ios-card rounded-[22px] h-13 px-5 flex items-center justify-center gap-2 text-rose-600 dark:text-rose-400 text-sm font-semibold hover:bg-rose-50/70 dark:hover:bg-rose-500/10 active:scale-[0.99] transition"
+        className="w-full h-[52px] rounded-full bg-rose-500/12 hover:bg-rose-500/20 border border-rose-500/25 flex items-center justify-center gap-2 text-rose-600 dark:text-rose-400 text-[15px] font-semibold active:scale-[0.985] transition cursor-pointer"
       >
         <LogOut className="w-4 h-4" />
-        <span>Log Out</span>
+        <span>Log out</span>
       </button>
 
       {/* Sheet 1: Edit Personal Details */}
@@ -389,7 +366,7 @@ export default function OwnerProfile() {
       >
         <form onSubmit={handleProfileSave} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-300 mb-1.5">
+            <label className="block text-xs font-medium text-neutral-500 dark:text-[#8E8E93] mb-1.5">
               Owner Full Name *
             </label>
             <div className="relative">
@@ -406,12 +383,12 @@ export default function OwnerProfile() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-300 mb-1.5">
+            <label className="block text-xs font-medium text-neutral-500 dark:text-[#8E8E93] mb-1.5">
               Phone Number *
             </label>
-            <div className="flex h-12 rounded-2xl bg-[#EEF2F9] dark:bg-[#1C2233] overflow-hidden">
-              <span className="px-3.5 flex items-center gap-1.5 text-xs font-bold text-neutral-600 dark:text-neutral-300 border-r border-slate-300/60 dark:border-neutral-700">
-                <Phone className="w-3.5 h-3.5 text-neutral-400" />
+            <div className="flex h-13 rounded-2xl bg-[#EAECEF] dark:bg-[#1A1A1D] overflow-hidden">
+              <span className="px-3.5 flex items-center gap-1.5 text-xs font-bold text-neutral-600 dark:text-[#A1A1AA] border-r border-slate-300/60 dark:border-white/[0.08]">
+                <Phone className="w-3.5 h-3.5" />
                 +91
               </span>
               <input
@@ -421,13 +398,13 @@ export default function OwnerProfile() {
                 maxLength={10}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                className="flex-1 px-3.5 bg-transparent text-sm focus:outline-none"
+                className="flex-1 px-3.5 bg-transparent text-sm text-[#0A0A0C] dark:text-white focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-300 mb-1.5">
+            <label className="block text-xs font-medium text-neutral-500 dark:text-[#8E8E93] mb-1.5">
               Email Address
             </label>
             <div className="relative">
@@ -466,7 +443,7 @@ export default function OwnerProfile() {
       >
         <form onSubmit={handleProfileSave} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-300 mb-1.5">
+            <label className="block text-xs font-medium text-neutral-500 dark:text-[#8E8E93] mb-1.5">
               Business / Shop Name
             </label>
             <div className="relative">
@@ -482,7 +459,7 @@ export default function OwnerProfile() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-300 mb-1.5">
+            <label className="block text-xs font-medium text-neutral-500 dark:text-[#8E8E93] mb-1.5">
               Vehicle Number (Optional)
             </label>
             <div className="relative">
@@ -498,7 +475,7 @@ export default function OwnerProfile() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-300 mb-1.5">
+            <label className="block text-xs font-medium text-neutral-500 dark:text-[#8E8E93] mb-1.5">
               Vehicle / Shop Note (Optional)
             </label>
             <input
@@ -546,7 +523,7 @@ export default function OwnerProfile() {
               type="button"
               onClick={() => setShowCurrent((v) => !v)}
               aria-label={showCurrent ? 'Hide current password' : 'Show current password'}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white cursor-pointer"
             >
               {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -566,7 +543,7 @@ export default function OwnerProfile() {
               type="button"
               onClick={() => setShowNew((v) => !v)}
               aria-label={showNew ? 'Hide new password' : 'Show new password'}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white cursor-pointer"
             >
               {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>

@@ -8,7 +8,7 @@ function getMethodVisual(method) {
   if (method === 'UPI') {
     return {
       Icon: Smartphone,
-      badge: 'bg-[#E6F1FF] text-[#0066D6] dark:bg-[#0A84FF]/20 dark:text-[#63B5FF]',
+      badge: 'bg-[#E6F1FF] text-[#154182] dark:bg-[#0A84FF]/20 dark:text-[#63B5FF]',
     };
   }
   if (method === 'Card') {
@@ -25,12 +25,12 @@ function getMethodVisual(method) {
 
 const SPARKS = [
   { angle: -65, dist: 64, color: '#22C55E', size: 7, delay: 0.22 },
-  { angle: -25, dist: 72, color: '#007AFF', size: 6, delay: 0.25 },
+  { angle: -25, dist: 72, color: '#1B4F9C', size: 6, delay: 0.25 },
   { angle: 20, dist: 66, color: '#F59E0B', size: 6, delay: 0.24 },
   { angle: 65, dist: 68, color: '#22C55E', size: 7, delay: 0.28 },
   { angle: 115, dist: 64, color: '#38BDF8', size: 6, delay: 0.23 },
   { angle: 160, dist: 72, color: '#16A34A', size: 6, delay: 0.26 },
-  { angle: -115, dist: 68, color: '#007AFF', size: 7, delay: 0.24 },
+  { angle: -115, dist: 68, color: '#1B4F9C', size: 7, delay: 0.24 },
   { angle: -158, dist: 66, color: '#F59E0B', size: 5, delay: 0.27 },
 ];
 
@@ -236,7 +236,7 @@ export default function PaymentSuccessOverlay({
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-full bg-[#EEF5FF] dark:bg-[#0A84FF]/20 text-[#007AFF] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#EEF5FF] dark:bg-[#0A84FF]/20 text-[#1B4F9C] flex items-center justify-center shrink-0">
                     <User className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -259,7 +259,7 @@ export default function PaymentSuccessOverlay({
 
               <div className="pt-2.5 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#007AFF]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#1B4F9C]" />
                   <span>Recorded Date</span>
                 </span>
                 <span className="font-semibold text-neutral-700 dark:text-neutral-200">
@@ -280,7 +280,7 @@ export default function PaymentSuccessOverlay({
             <button
               type="button"
               onClick={onClose}
-              className="w-full h-12 rounded-full bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-[15px] shadow-[0_10px_24px_rgba(0,122,255,0.28)] active:scale-[0.98] transition"
+              className="w-full h-12 rounded-full bg-[#1B4F9C] hover:bg-[#154182] text-white font-semibold text-[15px] shadow-[0_10px_24px_rgba(0,122,255,0.28)] active:scale-[0.98] transition"
             >
               Done
             </button>

@@ -175,7 +175,7 @@ export function OwnerPaymentModal({
                   onClick={() => setMethod(id)}
                   className={`h-20 rounded-2xl flex flex-col items-center justify-center gap-1.5 border transition active:scale-[0.97] ${
                     active
-                      ? 'bg-[#007AFF] text-white border-[#007AFF] shadow-[0_6px_18px_rgba(0,122,255,0.28)]'
+                      ? 'bg-[#1B4F9C] text-white border-[#1B4F9C] shadow-[0_6px_18px_rgba(0,122,255,0.28)]'
                       : 'bg-[#EEF2F9] dark:bg-[#1C2233] text-neutral-700 dark:text-neutral-300 border-transparent'
                   }`}
                 >
@@ -194,7 +194,7 @@ export function OwnerPaymentModal({
             <button
               type="button"
               onClick={() => setShowDatePicker(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#007AFF] hover:underline transition"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1B4F9C] hover:underline transition"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Date: {date === todayISO ? 'Today' : date} (Change)</span>
