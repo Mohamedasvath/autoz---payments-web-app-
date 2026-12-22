@@ -52,12 +52,10 @@ export default function SplashScreen({ onComplete }) {
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 border border-white/15 text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/90">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E85D2A]" />
-            <span>Owner Edition</span>
+           
           </span>
 
-          <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-white/65 tabular-nums">
-            EST. 2026
-          </span>
+          
         </motion.div>
 
         {/* Center Graphic Brand Lockup */}
@@ -109,9 +107,7 @@ export default function SplashScreen({ onComplete }) {
             className="mt-3 flex items-center gap-2.5"
           >
             <span className="h-[2px] w-5 sm:w-6 rounded-full bg-[#E85D2A]" />
-            <span className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.2em] text-white/90">
-              Track · Collect · Grow
-            </span>
+           
             <span className="h-[2px] w-5 sm:w-6 rounded-full bg-[#E85D2A]" />
           </motion.div>
         </div>
@@ -139,8 +135,8 @@ export default function SplashScreen({ onComplete }) {
         className="shrink-0 w-full max-w-md mx-auto px-7 py-5 sm:py-6 pb-safe flex flex-col gap-2.5"
       >
         <div className="flex items-center justify-between text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8E8E93]">
-          <span>Daily Payment Ledger</span>
-          <span className="text-white/80">AUTOZ</span>
+
+          
         </div>
 
         <div className="w-full h-[3px] rounded-full bg-white/15 overflow-hidden">
